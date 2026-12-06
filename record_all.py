@@ -26,21 +26,22 @@ PLAN = {  # scene: (clean laps, noisy laps, max seconds per run)
     "generated_road": (99, 99, 60),  # open road, not a loop: record 60 s
 }
 
-def dagger(model, round_name, laps=2, scenes=None):
+def dagger(model, round_name, laps=2, scenes=None, noise=0.0):
     """
     DAgger: the MODEL drives (by default the training tracks only, never the
     test tracks) while the expert labels every frame. Saved as
     data_<scene>_<round_name>, which dataset.py picks up like any other run.
     The model then learns how to recover from the situations its OWN mistakes
-    create.
+    create. With noise > 0 we also push the model's steering sometimes (like
+    the noisy expert runs), so it ends up in even more "bad" places.
     """
     for scene in scenes or TRAIN_TRACKS:
         if scene == "generated_road":
             continue
-        clean, _, seconds = PLAN.get(scene, (laps, 0, 120))
+        clean, _, seconds = PLAN.get(scene, (laps, 0, 40 * laps))
         print(f"===== DAgger {round_name} {scene}")
         drive(f"data_{scene}_{round_name}", scene=scene, laps=max(clean, laps), max_seconds=seconds,
-              save_images=True, model=model, seed=3)
+              save_images=True, model=model, seed=3, noise=noise)
 
 
 def race_extra(model, round_name):
@@ -56,8 +57,12 @@ def race_extra(model, round_name):
 
 
 if __name__ == "__main__" and sys.argv[1:2] == ["--dagger"]:
-    # python record_all.py --dagger models/NAME.pt ROUND_NAME
-    dagger(sys.argv[2], sys.argv[3])
+    # python record_all.py --dagger models/NAME.pt ROUND_NAME [noise] [laps] [scene ...]
+    # (round 5: python record_all.py --dagger models/race3.pt dagger5 0.03 3)
+    noise = float(sys.argv[4]) if len(sys.argv) > 4 else 0.0
+    laps = int(sys.argv[5]) if len(sys.argv) > 5 else 2
+    scenes = sys.argv[6:] or [s for s in TRAIN_TRACKS + TEST_TRACKS if s != "generated_road"]
+    dagger(sys.argv[2], sys.argv[3], laps=laps, scenes=scenes, noise=noise)
 elif __name__ == "__main__" and sys.argv[1:2] == ["--race-extra"]:
     # python record_all.py --race-extra models/NAME.pt ROUND_NAME
     race_extra(sys.argv[2], sys.argv[3])

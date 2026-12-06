@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Donkey Car project report</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #222; max-width: 820px; margin: auto; }
+  h1 { font-size: 20pt; margin-bottom: 0; }
+  h2 { font-size: 14pt; margin-top: 22px; border-bottom: 1px solid #bbb; padding-bottom: 2px; }
+  h3 { font-size: 11.5pt; margin-bottom: 4px; }
+  .sub { color: #555; margin-top: 4px; }
+  table { border-collapse: collapse; margin: 8px 0; font-size: 9.5pt; }
+  th, td { border: 1px solid #bbb; padding: 3px 7px; text-align: left; }
+  th { background: #eee; }
+  img { max-width: 100%; display: block; margin: 8px auto 2px; }
+  .cap { text-align: center; font-size: 9pt; color: #555; margin-bottom: 10px; }
+  code { background: #f2f2f2; padding: 0 3px; font-size: 9.5pt; }
+  pre { background: #f2f2f2; padding: 6px 10px; font-size: 9pt; }
+  .note { background: #fff6dd; border-left: 4px solid #e0b000; padding: 6px 10px; }
+  .pb { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<h1>Teaching a Donkey Car to drive from its camera</h1>
+<p class="sub">Machine Learning project, Réda DEHAK's course. Simulator: SDSandbox (<code>donkey_sim.exe</code>).<br>
+Code: <code>https://github.com/meddhajji/dehakgame</code></p>
+
+<h2>1. Goal and idea</h2>
+<p>The car in the simulator has to drive fast laps without leaving the road, on tracks chosen by the teacher. For the evaluation the car must do 3 perfect laps on each of 3 tracks: <code>circuit_launch</code>, <code>mini_monaco</code> and one track chosen on the day. Because of this last one, we tried to make a model that works on <b>every</b> track and not only on one.</p>
+<p>We used <b>behavioural cloning</b>, which is supervised learning: we show the network a camera image and the "right answer" (steering and speed), many thousands of times. The hard question is where the right answers come from. Driving by hand with the keyboard was slow, and our driving was not very consistent. So we wrote an <b>automatic expert driver</b> first. The expert is allowed to cheat: it reads the car's exact position and the track's centre line from the simulator. It drives very well, and every frame it drives gives us a labelled image. The CNN then has to do the same thing from the image only.</p>
+
+<pre>expert drives  ->  (image, expert's steering, expert's target speed)  ->  clean  ->  train CNN
+      ^                                                                                |
+      +------------------  DAgger: the CNN drives, the expert corrects  <-------------+</pre>
+
+<h2>2. Getting the simulator to behave</h2>
+<p>We lost a lot of time here at the start, but it was necessary: with the teacher's example client the car sometimes drove well and then suddenly hit something, and we could not understand why. We tested the simulator with small scripted experiments and read its own log file (<code>Player.log</code>). We found these problems:</p>
+<table>
+<tr><th>Problem we saw</th><th>Cause</th><th>What we did</th></tr>
+<tr><td>Images were 160x120 instead of the 255x255 we asked for</td><td>the camera settings were sent before the car existed, so the simulator ignored them</td><td>send <code>cam_config</code> after the <code>car_loaded</code> message and check the image size</td></tr>
+<tr><td>Commands sent irregularly (sometimes 0, sometimes many per frame)</td><td>the example client keeps only one pending message and overwrites it</td><td>our own small connection (<code>simlink.py</code>): exactly one command per frame</td></tr>
+<tr><td>The simulator's <code>cte</code> (distance to the centre line) sometimes jumped to -25 or +52 while the car was on the road</td><td>the simulator only searches the nearest track node close to the previous one, so it gets lost</td><td>we compute our own cte against the whole track (<code>track.py</code>)</td></tr>
+<tr><td>Messages glued together</td><td>a newline at the end of our JSON confused the simulator</td><td>send JSON without newline</td></tr>
+<tr><td>The car crashed on <code>mini_monaco</code> again and again</td><td>our code still used the geometry of another track (the simulator does not say which track is loaded)</td><td>the code always loads the track itself and keeps one geometry file per track</td></tr>
+</table>
+<p>We also measured the facts we needed: one frame every 50 ms and a command acts exactly one frame later; <b>steering &gt; 0 turns right</b> (-1..1); throttle and brake are two separate values between 0 and 1; the track coordinates are 8 times the car's position units on all tracks; the car starts to slide at about 8.6 units/s² of sideways acceleration. <code>check_setup.py</code> re-checks the important ones in about 25 seconds.</p>
+
+<h2>3. The expert driver (our teacher for the CNN)</h2>
+<ul>
+<li><b>Steering, pure pursuit:</b> we take a point on the centre line a little ahead of the car (0.75 units + 0.19 s × speed) and steer on the circle that goes through it. Because it looks ahead, it starts turning before the curve. It also takes the one-frame delay into account.</li>
+<li><b>Speed:</b> for every point of the track we compute the highest speed where the car does not slide, <code>v = sqrt(grip / curvature)</code> with grip 5.5 (a bit under the 8.6 we measured), with a maximum of 4. Then we lower the speeds before each curve so the car has time to brake. The throttle follows this target with a simple proportional rule: <code>throttle = 0.25·target + (target − speed)</code>, and it brakes only when it is clearly too fast. So there is no real PID, only the P part.</li>
+</ul>
+<p>The expert drives all 8 usable tracks with 0 mistakes (lap times in section 7). We could not use 2 tracks: on <code>sparkfun_avc</code> the centre line goes through barrels, and <code>generated_road</code> is not a closed loop.</p>
+
+<h2>4. The data</h2>
+<h3>4.1 Recording</h3>
+<p>One recorded run = 2 laps (6 on the tiny <code>waveshare</code>). The camera gives 20 images per second, so a run has about 2 × lap time × 20 images, 350 to 800 depending on the track. Every image is saved with the expert's decision and the telemetry. We recorded three kinds of runs:</p>
+<table>
+<tr><th>run</th><th>who drives</th><th>why</th></tr>
+<tr><td><code>clean</code></td><td>the expert</td><td>to show good driving</td></tr>
+<tr><td><code>noisy</code></td><td>the expert, but sometimes we add a random steering push (0.15 to 0.5, for 0.1 to 0.4 s). The label stays the expert's correct answer</td><td>to show how to come back to the centre. With only perfect driving, the CNN never sees the car off-centre, and a small error grows into a crash</td></tr>
+<tr><td><code>dagger1..6</code></td><td>the CNN, the expert only writes what it would do (in rounds 5 and 6 we also add random pushes)</td><td>see sections 6 and 8</td></tr>
+</table>
+
+<h3>4.2 Cleaning</h3>
+<table>
+<tr><th>rule</th><th>why</th></tr>
+<tr><td>remove the first 10 frames of each run</td><td>the car is still settling</td></tr>
+<tr><td>remove 5 frames before and 15 after each time the car was put back on the road</td><td>the image and the label don't match during the teleport</td></tr>
+<tr><td>remove ±5 frames around collisions</td><td>bad examples</td></tr>
+<tr><td>remove frames where speed &lt; 0.1</td><td>nothing to learn when standing still</td></tr>
+<tr><td>remove the whole track <code>generated_road</code></td><td>its images show only sand, no road (figure below). It was 30% of our first dataset, and the model got worse because of it</td></tr>
+</table>
+<img src="figures/generated_road_samples.png" style="max-width:70%">
+<div class="cap">Images from <code>generated_road</code>: no road can be seen, so the steering cannot be learned from them.</div>
+<p>We kept the frames with steering pushes on purpose, they are the recovery examples.</p>
+<p><b>Pre-processing:</b> we cut the top 40 rows of the image (sky and walls, different on every track) and divide the size by 2, so the network gets a 40×80 colour image.</p>
+<p><b>Split:</b> validation = the first 15% of each lap on every track (curves that the network never trained on), training = the rest. For one experiment we also kept <code>mini_monaco</code> and <code>warehouse</code> completely out as a test of unseen tracks.</p>
+
+<img src="figures/tracks_overview.png">
+<div class="cap">What the camera sees on the 10 tracks. The colours and the line conventions are different everywhere.</div>
+
+<h3>4.3 Data augmentation</h3>
+<p>Every training batch is changed randomly:</p>
+<ul>
+<li><b>mirror</b> the image left/right and change the sign of the steering: a left turn mirrored is a right turn, so it is like having twice more curves;</li>
+<li>brightness, contrast and colour changes, <b>swapping colour channels</b> and grey-scale: on every track the road and lines have other colours, so we want the network to learn the <i>shape</i> of the lines and not their colour;</li>
+<li>a little pixel noise.</li>
+</ul>
+
+<h2>5. The model</h2>
+<p>A small CNN (<code>model.py</code>), similar to the one in the course: 4 convolution layers (24, 32, 48, 64 filters, with BatchNorm and ReLU), dropout, then 2 fully connected layers. 383k parameters. It takes 4.4 ms on our laptop CPU, the budget is 50 ms per frame.</p>
+<ul>
+<li>inputs: the 40×80 image and the current speed;</li>
+<li>outputs: the steering (tanh, between -1 and 1) and a <b>target speed</b> (sigmoid × 5). We did not predict the throttle directly, because the right throttle depends on the current speed, which one image cannot show. An image can show "curve ahead, go slower". The throttle is then computed from target vs current speed like the expert does.</li>
+<li>loss: MSE(steering) + MSE(target speed / 5); Adam, learning rate 0.001 with a cosine schedule, 20 epochs, batch 128. We keep the epoch with the best validation loss.</li>
+</ul>
+<img src="figures/training.png">
+<div class="cap">Training. The validation error goes far under the baseline (always predicting the average steering, 0.265) and stops improving after about 15 epochs.</div>
+
+<h2>6. DAgger: learning from its own mistakes</h2>
+<p>Our first model (v1), trained only on the expert's driving, drove one lap on 8 tracks with 23 mistakes. The reason is a known problem of behavioural cloning: the model makes a small error, arrives in a situation that the expert never showed, and does not know what to do. <b>DAgger</b> (Dataset Aggregation) fixes this: the <b>CNN drives</b>, the expert computes for every frame what it would have done, these frames are added to the dataset and the model is retrained. When the car leaves the road during DAgger, it is put back on the centre line (and those frames are cleaned out).</p>
+
+<h2 class="pb">7. Results with help (the car is put back when it leaves the road)</h2>
+<p>First we evaluated with <code>survey_tracks.py</code>: the CNN drives, and when it leaves the road the program puts it back on the centre line and counts one "intervention". This lets us see <i>where</i> a model makes mistakes, on all tracks at once. Times are the best lap in seconds; then the number of interventions.</p>
+<p><b>Unseen tracks test</b> (one lap per track; <code>mini_monaco</code> and <code>warehouse</code> were never in the training data):</p>
+<table>
+<tr><th>model</th><th>data</th><th>robo-racing</th><th>mini_monaco*</th><th>circuit</th><th>warren</th><th>gen_track</th><th>mountain</th><th>waveshare</th><th>warehouse*</th><th>total</th></tr>
+<tr><td>expert</td><td>—</td><td>16.6 / 0</td><td>19.9 / 0</td><td>15.0 / 0</td><td>13.6 / 0</td><td>8.9 / 0</td><td>17.2 / 0</td><td>5.6 / 0</td><td>13.0 / 0</td><td>0</td></tr>
+<tr><td>v1</td><td>expert laps (incl. generated_road)</td><td>17.1 / 0</td><td>22.0 / 0</td><td>15.9 / 1</td><td>14.1 / 1</td><td>10.2 / 7</td><td>18.0 / 1</td><td>4.1 / 0</td><td>15.9 / 13</td><td>23</td></tr>
+<tr><td>v2</td><td>without generated_road, more colour augmentation</td><td>18.0 / 1</td><td>21.3 / 1</td><td>16.7 / 2</td><td>14.5 / 2</td><td>9.6 / 2</td><td>19.0 / 5</td><td>4.2 / 0</td><td>15.3 / 15</td><td>28</td></tr>
+<tr><td>v3</td><td>v2 + DAgger round 1</td><td>17.5 / 0</td><td>20.8 / 0</td><td>15.6 / 1</td><td>13.8 / 0</td><td>9.3 / 0</td><td>17.6 / 2</td><td>4.9 / 0</td><td>14.9 / 17</td><td>20</td></tr>
+</table>
+<p>* never trained on. What we learned from this:</p>
+<ul>
+<li><b>DAgger helped the most</b>: on the training tracks the mistakes went from 10 (v1) and 13 (v2) to 3 (v3).</li>
+<li><b>A lower validation error did not always mean better driving.</b> v2 had lower offline errors than v1 but drove a bit worse. We had to test by really driving.</li>
+<li><b>The unseen track mini_monaco was driven without any mistake</b>, the second lap in 19.7 s (expert 18.8 s). So the network learned something general about roads.</li>
+<li><b>warehouse failed</b> because there the expert drives in the <i>right lane</i> (between a yellow middle line and a white edge), while on the other tracks it often follows the yellow line. Later we measured the real road edges of each track; with them warehouse has 3–4 mistakes per lap and not 17. This is a "convention" problem that colour augmentation cannot fix.</li>
+</ul>
+<img src="figures/road_width_warehouse.png" style="max-width:75%">
+<div class="cap">warehouse: the car at different distances from the expert's path, used to measure where the road really ends.</div>
+
+<p><b>Race models</b> (trained on all 8 tracks, 2 laps per track, with the measured road edges):</p>
+<table>
+<tr><th>model</th><th>robo-racing</th><th>mini_monaco</th><th>circuit</th><th>warren</th><th>gen_track</th><th>mountain</th><th>waveshare</th><th>warehouse</th><th>total (16 laps)</th></tr>
+<tr><td>expert (flying lap)</td><td>15.75</td><td>18.8</td><td>14.0</td><td>12.55</td><td>8.1</td><td>16.25</td><td>4.5</td><td>12.25</td><td>0</td></tr>
+<tr><td>race1 (+ DAgger 2)</td><td>16.20 / 0</td><td>18.95 / 0</td><td>14.40 / 5†</td><td>12.75 / 2</td><td>8.40 / 2</td><td>16.60 / 2†</td><td>5.05 / 0</td><td>12.55 / 8</td><td>19</td></tr>
+<tr><td>race2 (+ DAgger 3)</td><td>16.00 / 0</td><td>19.20 / 0</td><td>14.45 / 0</td><td>12.80 / 0</td><td>8.10 / 0</td><td>17.00 / 2</td><td>4.10 / 0</td><td>11.85 / 0</td><td>2</td></tr>
+<tr><td>race3 (+ DAgger 4)</td><td>15.85 / 0</td><td>18.80 / 0</td><td>14.35 / 0</td><td>12.75 / 0</td><td>8.25 / 0</td><td>16.70 / 2</td><td>5.20 / 0</td><td>11.75 / 0</td><td>2</td></tr>
+<tr><td>race3_cam (no speed input)</td><td>16.25 / 0</td><td>18.90 / 0</td><td>14.20 / 0</td><td>12.60 / 0</td><td>8.30 / 0</td><td>16.55 / 2</td><td>4.75 / 0</td><td>11.80 / 0</td><td>2</td></tr>
+</table>
+<p>† counted with the older, too narrow road edges, so a bit pessimistic.</p>
+<p>race3 has lap times within about 0.5 s of the expert on every track. The only mistakes left were on one corner of <code>mountain_track</code>. We looked at the images there: the camera sees only the yellow middle line, the right edge is not visible, and there is sun glare. The expert wants to drive in the right lane but "follow the yellow line" looks just as correct from the image (expert steering +0.36, CNN −0.14). Driving at 90% speed did not fix it, so it is not a speed problem.</p>
+<img src="figures/mountain_corner.png">
+<div class="cap">The mountain_track corner, with the expert's (exp) and the CNN's (cnn) steering on each image.</div>
+<p>The camera-only model (no speed input) drives as well as the normal one, so the speed input is not really needed.</p>
+
+<h2 class="pb">8. The honest test: 3 laps, nobody helps</h2>
+<p>At the end we realised that our evaluation was not the same as the real one. In the real evaluation nobody puts the car back on the road, the car starts where the simulator spawns it, and it needs 3 perfect laps. So we wrote <code>race.py</code>: only the CNN drives, and the track geometry is only used as a referee to count laps and to notice when the car leaves the road or hits something.</p>
+<p>The result surprised us: <b>race3 crashed on <code>circuit_launch</code> in all 4 runs</b>, even though it had 0 interventions there before. In an S-bend the steering swings left and right a bit more each time (the car "weaves"), and sometimes the swing ends against the left wall. With help this was invisible.</p>
+<img src="figures/races.png">
+<div class="cap">Distance to the centre line (blue) and steering (orange) during the race test on circuit_launch. Top: race3, whose swings get bigger around 10–13 s until it hits the left wall and never recovers. Bottom: race5, 3 perfect laps (the same S-bend is at about 11, 25 and 40 s).</div>
+<p>We tried driving at 90% speed and other models. Some runs passed, some did not, so it was mostly luck. So we did two more DAgger rounds, this time <b>adding random steering pushes while the CNN drives</b> (the same idea as the noisy expert runs, but now the CNN must recover):</p>
+<ul>
+<li><b>race4</b> (DAgger round 5, all 8 tracks, 3 laps): passed every run on circuit_launch (3/3) and mini_monaco (3/3), and also roboracingleague_1, warren, waveshare and warehouse. It still made mistakes on generated_track and mountain_track.</li>
+<li><b>race5</b> (DAgger round 6, focused on generated_track and mountain_track).</li>
+</ul>
+<p>On the way we had to check two road edges again by putting the car at known distances from the centre and looking at the images. On generated_track the car at +0.45 is really on the grass, so the default limit of 0.41 is right there. On mountain_track one corner is wider than where we first measured it: the car at −0.81 is still inside the white line. We changed that limit to −0.85, but race5 never goes further than −0.64 anyway.</p>
+<p><b>Final results of race5</b> with <code>race.py</code> (3 laps each run):</p>
+<table>
+<tr><th>track</th><th>runs passed</th><th>lap times (s), one run</th><th>expert flying lap</th><th>closest to the edge</th></tr>
+<tr><td><b>circuit_launch</b></td><td>2 / 2</td><td>15.30, 14.35, 14.35</td><td>14.0</td><td>+0.65 (edge +0.75)</td></tr>
+<tr><td><b>mini_monaco</b></td><td>2 / 2</td><td>20.00, 19.00, 18.90</td><td>18.8</td><td>±0.15 (edge ±0.5)</td></tr>
+<tr><td>generated_track</td><td>3 / 3</td><td>9.15, 8.35, 8.30</td><td>8.1</td><td>+0.25 (edge +0.41)</td></tr>
+<tr><td>mountain_track</td><td>2 / 2</td><td>17.75, 16.65, 16.75</td><td>16.25</td><td>−0.64 (edge −0.85)</td></tr>
+<tr><td>roboracingleague_1</td><td>1 / 1</td><td>16.90, 16.05, 16.00</td><td>15.75</td><td>−0.33 (edge −0.41)</td></tr>
+<tr><td>warren</td><td>1 / 1</td><td>13.85, 12.85, 12.85</td><td>12.55</td><td>−0.19 (edge −0.41)</td></tr>
+<tr><td>waveshare</td><td>1 / 1</td><td>5.00, 4.85, 5.10</td><td>4.5</td><td>±0.10 (edge ±0.41)</td></tr>
+<tr><td>warehouse</td><td>1 / 1</td><td>12.85, 11.85, 11.80</td><td>12.25</td><td>+0.13 (edge +0.35)</td></tr>
+</table>
+<p><b>13 runs out of 13 passed, so 39 perfect laps out of 39.</b> The first lap is about 1 s slower because the car starts from zero. The other laps are about 0.3–0.6 s slower than the expert (on warehouse even a bit faster).</p>
+<p><b>Without the speed input.</b> We were not sure if reading the speed from the simulator is allowed in the evaluation, so we also trained the same model with the image only (<code>race5_cam</code>, <code>train.py --no-speed</code>). It also passed the race test on circuit_launch (15.55, 14.70, 14.65), mini_monaco (20.00, 18.90, 18.95), mountain_track and generated_track. So the image alone is enough to drive. (The throttle rule still uses the measured speed, so for a strictly camera-only car that rule would have to change.)</p>
+
+<h2>9. Limits and what we would do next</h2>
+<ul>
+<li><b>The S-bend of circuit_launch</b> is still the place with the smallest safety margin (0.65 for an edge at 0.75). It passed every time with race5 but we are not 100% sure it always will.</li>
+<li><b>A track that is not in our simulator</b> cannot be tested. Our results on unseen tracks (mini_monaco with v3) suggest it can work if the track looks like the others, but a track with a different "lane convention" (like warehouse) could be a problem. On an unknown track we would drive at 90% speed (<code>--speed-scale 0.9</code>) to be a bit safer.</li>
+<li><b>Speed:</b> the model can only be as fast as the expert (top speed 4). A faster expert would give faster labels but less safety margin.</li>
+<li><b>Other cars and obstacles</b> were never in the data. On <code>sparkfun_avc</code> even the expert drives into the barrels.</li>
+<li><b>Ideas we did not have time for:</b> giving 2–3 consecutive images to the network so it can see movement; making the expert faster; training without some tracks again to measure generalisation better.</li>
+</ul>
+
+<h2>10. Conclusion</h2>
+<p>We built the whole chain:
+<ul>
+<li>a reliable connection to the simulator;</li>
+<li>an automatic expert driver that gives perfect labels;</li>
+<li>data recording with recovery examples;</li>
+<li>cleaning;</li>
+<li>augmentation;</li>
+<li>a small CNN;</li>
+<li>and DAgger.</li>
+</ul>
+The final CNN drives from the camera image (plus its speed) and does 3 perfect laps on all 8 usable tracks of the simulator, close to the expert's lap times.</p>
+<p>The things that helped the most were not the network itself but the data:
+<ul>
+<li>removing a track with useless images;</li>
+<li>adding recovery examples;</li>
+<li>above all, DAgger.</li>
+</ul></p>
+<p>The other big lesson is to test the same way you will be graded. Our first test, with help, said a model was perfect on circuit_launch; the honest test showed it crashed every time.</p>
+
+<h2>Appendix: how to run</h2>
+<pre>pip install -r requirements.txt
+(start donkey_sim.exe)
+python check_setup.py                       # 5 PASS/FAIL checks of the simulator
+python race.py --scene circuit_launch       # the race: race5 model, 3 laps, no help
+python race.py --scene mini_monaco
+python race.py --scene TRACK --speed-scale 0.9   # safer on an unknown track</pre>
+<p>Files: <code>simlink.py</code> (connection), <code>track.py</code> (track geometry, our own cte), <code>expert.py</code> (expert driver), <code>drive.py</code> (drive and record with safety rules), <code>record_all.py</code> (all recordings and DAgger rounds), <code>dataset.py</code> (cleaning, split), <code>model.py</code> (CNN), <code>train.py</code> (training with augmentation), <code>race.py</code> (race test), <code>survey_tracks.py</code> (test on all tracks). More details: <code>README.md</code>, <code>SETUP_NOTES.md</code>, <code>ML_PIPELINE.md</code>. The recorded data (41,000 images) is on the GitHub release page, it is too big for the zip.</p>
+
+</body>
+</html>

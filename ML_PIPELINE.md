@@ -120,6 +120,52 @@ race1 is nearly as fast as the expert, but it is less careful than v3 on some tr
   - give the network 2–3 stacked frames, so it sees where it is heading;
   - a wider camera field of view, so both road edges stay visible.
 
+## 6b. The race test (no help at all) and the final model race5
+
+All the tables above were measured with `drive.py`/`survey_tracks.py`. When the car leaves the road, they put it back on the centre line and count an "intervention". That's useful to find mistakes, but it is not what happens on evaluation day. There, nobody puts the car back, the car starts where the simulator spawns it (on some tracks that is off the centre line), and it needs **3 perfect laps**.
+
+So we wrote `race.py`:
+- **only the CNN drives**, with no teleport;
+- the car starts from the spawn position;
+- the track geometry is only a referee: it counts laps and notes when the car leaves the road or hits something;
+- a run is a PASS only if all 3 laps are perfect.
+
+**race3 failed this test on `circuit_launch` in all 3 runs**, even though it had 0 interventions there before. In an S-bend (segments 92–112) the steering swings left and right a bit more every time, and once in a while the swing ends against the left wall (cte −0.79). One run hit the wall on lap 1, one on lap 3, one touched it and continued. With help, these moments were invisible: the car never went quite far enough to be counted, or was put back. Other models (one run each): race3 at 90 % speed PASS, race2 PASS, race3_cam FAIL. So it is a question of luck, and luck isn't good enough for a 3-lap race.
+
+**race4** (DAgger round 5, `dagger5`): race3 drove 3 laps on all 8 tracks **with random steering pushes** (`noise 0.03`), plus 3 clean laps on `circuit_launch` and `mini_monaco` (`dagger5b`). The pushes put the CNN in worse places than its own mistakes do, and the expert labels how to get out. 28,028 training frames, val steering MAE 0.070.
+
+| race4, race.py, 3 laps | result |
+|---|---|
+| circuit_launch ×3, mini_monaco ×3, roboracingleague_1, warren, waveshare, warehouse | **all PASS** (every lap perfect) |
+| generated_track | mostly FAIL: 1 PASS in 4 runs at full speed. The car cuts the right side of two curves onto the grass (cte +0.45), once into a tree. At 90 % speed: 1 PASS, 1 crash into a tree |
+| mountain_track | FAIL: once per lap at the same corner (segment 30), cte −0.65 to −0.85 |
+
+- **Two road edges had to be checked.** For each, we looked at the camera images (`logs/road_width_generated_track.png`, `logs/mountain_corner_race4.png`):
+  - `generated_track` had never been measured (default ±0.41). At +0.45 the car is really on the grass, next to a cone. At −0.6 it is still on the road. New edges: (−0.6, +0.41).
+  - On `mountain_track`, at segment 30–32 the car at −0.81 is still inside the white left line, so the −0.65 measured elsewhere was too strict there. New edge −0.85. (race5 never goes further than −0.64 anyway, so it would also pass with the old one.)
+
+**race5** (DAgger round 6, `dagger6` + `dagger6b`): race4 drove 3 laps with pushes and 3 clean laps on `generated_track` and `mountain_track`. 30,423 training frames, val steering MAE 0.076. (The validation set is different every round, since it grows with the new data, so this number can't be compared exactly with the previous ones.)
+
+| race5, race.py, 3 laps | runs | lap times (s) | closest to the edge |
+|---|---|---|---|
+| circuit_launch | 2/2 PASS | 15.30, 14.35, 14.35 / 15.50, 14.40, 14.20 | +0.65 (edge +0.75), S-bend segment 94 |
+| mini_monaco | 2/2 PASS | 20.00, 19.00, 18.90 / 20.15, 19.05, 19.05 | ±0.15 (edge ±0.5) |
+| generated_track | 3/3 PASS | 9.15, 8.35, 8.30 (and similar) | +0.25 (edge +0.41) |
+| mountain_track | 2/2 PASS | 17.75, 16.65, 16.75 (both runs) | −0.64 (edge −0.85) |
+| roboracingleague_1 | 1/1 PASS | 16.90, 16.05, 16.00 | −0.33 (edge −0.41) |
+| warren | 1/1 PASS | 13.85, 12.85, 12.85 | −0.19 |
+| waveshare | 1/1 PASS | 5.00, 4.85, 5.10 | ±0.10 |
+| warehouse | 1/1 PASS | 12.85, 11.85, 11.80 | +0.13 (edge +0.35) |
+
+**13 runs out of 13, 39 laps out of 39 perfect.** The first lap is about 1 s slower because the car starts from a standstill. The flying laps are within about 0.5 s of the expert's.
+
+**race5_cam** (the same data, `--no-speed`, val steering MAE 0.080) passed `race.py` on circuit_launch (15.55, 14.70, 14.65), mini_monaco (20.00, 18.90, 18.95), mountain_track (17.85, 16.85, 16.85) and generated_track (9.10, 8.15, 8.15). It's a backup in case the speed input is not allowed.
+
+What we learned:
+- **Test the way you will be graded.** Our first evaluation (with help) said race3 was clean on circuit_launch; the honest one said it crashes in every 3-lap run.
+- **DAgger with pushes worked again.** Each round fixed the tracks it was focused on, without breaking the others.
+- **One run is not enough.** A run can pass by luck, which is why the known tracks were tested several times.
+
 ## 7. How to reproduce
 ```
 python record_all.py                                  # expert data, all tracks (~15 min)
@@ -129,11 +175,17 @@ python survey_tracks.py --model models/v1.pt          # one lap per track
 python record_all.py --dagger models/v1.pt dagger1    # DAgger round
 python dataset.py && python train.py v3               # retrain with DAgger data
 python dataset.py --all && python train.py race3 --all   # race model: every track
-python drive.py demo --scene mini_monaco --model models/race3.pt --laps 2
+python record_all.py --dagger models/race3.pt dagger5 0.03 3          # DAgger with pushes, all tracks
+python record_all.py --dagger models/race3.pt dagger5b 0 3 circuit_launch mini_monaco
+python dataset.py --all && python train.py race4 --all
+python record_all.py --dagger models/race4.pt dagger6 0.03 3 generated_track mountain_track
+python record_all.py --dagger models/race4.pt dagger6b 0 3 generated_track mountain_track
+python dataset.py --all && python train.py race5 --all   # final model (~10 min without the simulator open)
+python race.py --scene circuit_launch --model models/race5.pt   # the race test
 ```
 
 ## 8. Open questions for the teacher / limits
-- **Speed input:** race3 uses the car's current speed from telemetry. If only the camera is allowed, `models/race3_cam.pt` (trained with `--no-speed`) drives as well (section 6). The throttle rule still compares the target with the measured speed; a camera-only race would also need that replaced, for example by a fixed throttle per target.
+- **Speed input:** race5 uses the car's current speed from telemetry. If only the camera is allowed, `models/race5_cam.pt` (trained with `--no-speed`) is the backup (section 6b). The throttle rule still compares the target with the measured speed; a camera-only race would also need that replaced, for example by a fixed throttle per target.
 - **Other cars** on the track have never been seen in training.
 - **Obstacles** (sparkfun_avc barrels): the expert itself cannot avoid them, so neither can the model.
 - **Lane convention:** if the race track asks the car to keep to one lane, as on warehouse, the model may pick the wrong one.

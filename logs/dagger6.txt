@@ -1,0 +1,24 @@
+﻿===== DAgger dagger6 generated_track
+generated_track: 108 nodes, length 26.9 pos units, scale 8.001
+lap {'lap': 1, 'seconds': 14.1, 'mean_abs_cte_pos': 0.15, 'max_abs_cte_pos': 0.637, 'interventions': 5}
+lap {'lap': 2, 'seconds': 7.9, 'mean_abs_cte_pos': 0.164, 'max_abs_cte_pos': 0.357, 'interventions': 0}
+lap {'lap': 3, 'seconds': 8.4, 'mean_abs_cte_pos': 0.202, 'max_abs_cte_pos': 0.679, 'interventions': 2}
+events: [{'frame': 120, 'type': 'off_road'}, {'frame': 138, 'type': 'off_road'}, {'frame': 140, 'type': 'hit:oak-01(Clone)'}, {'frame': 180, 'type': 'off_road'}, {'frame': 197, 'type': 'off_road'}, {'frame': 239, 'type': 'off_road'}, {'frame': 546, 'type': 'off_road'}, {'frame': 567, 'type': 'off_road'}]
+===== DAgger dagger6 mountain_track
+mountain_track: 250 nodes, length 64.4 pos units, scale 8.019
+lap {'lap': 1, 'seconds': 17.85, 'mean_abs_cte_pos': 0.175, 'max_abs_cte_pos': 0.82, 'interventions': 1}
+lap {'lap': 2, 'seconds': 17.2, 'mean_abs_cte_pos': 0.232, 'max_abs_cte_pos': 0.83, 'interventions': 0}
+lap {'lap': 3, 'seconds': 17.35, 'mean_abs_cte_pos': 0.192, 'max_abs_cte_pos': 0.823, 'interventions': 0}
+events: [{'frame': 306, 'type': 'hit:nurbsToPoly2'}, {'frame': 307, 'type': 'hit:nurbsToPoly2'}, {'frame': 318, 'type': 'off_road'}, {'frame': 459, 'type': 'hit:nurbsToPoly3'}, {'frame': 461, 'type': 'hit:nurbsToPoly3'}]
+===== DAgger dagger6b generated_track
+generated_track: 108 nodes, length 26.9 pos units, scale 8.001
+lap {'lap': 1, 'seconds': 9.2, 'mean_abs_cte_pos': 0.084, 'max_abs_cte_pos': 0.483, 'interventions': 1}
+lap {'lap': 2, 'seconds': 8.3, 'mean_abs_cte_pos': 0.089, 'max_abs_cte_pos': 0.45, 'interventions': 1}
+lap {'lap': 3, 'seconds': 8.3, 'mean_abs_cte_pos': 0.089, 'max_abs_cte_pos': 0.451, 'interventions': 1}
+events: [{'frame': 99, 'type': 'off_road'}, {'frame': 268, 'type': 'off_road'}, {'frame': 432, 'type': 'off_road'}]
+===== DAgger dagger6b mountain_track
+mountain_track: 250 nodes, length 64.4 pos units, scale 8.019
+lap {'lap': 1, 'seconds': 17.75, 'mean_abs_cte_pos': 0.106, 'max_abs_cte_pos': 0.81, 'interventions': 0}
+lap {'lap': 2, 'seconds': 16.9, 'mean_abs_cte_pos': 0.089, 'max_abs_cte_pos': 0.866, 'interventions': 1}
+lap {'lap': 3, 'seconds': 16.75, 'mean_abs_cte_pos': 0.111, 'max_abs_cte_pos': 0.835, 'interventions': 0}
+events: [{'frame': 400, 'type': 'off_road'}]

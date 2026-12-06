@@ -1,0 +1,196 @@
+﻿=================== race.py tests, 3 laps each, nobody helps. 1) circuit_launch, different models
+### circuit_launch --model models/race3.pt
+lap {'lap': 1, 'seconds': 15.4, 'perfect': True, 'mistakes': []}
+lap {'lap': 2, 'seconds': 14.35, 'perfect': True, 'mistakes': []}
+car is stuck, stopping
+lap 1:  15.40 s  PERFECT
+lap 2:  14.35 s  PERFECT
+unfinished lap mistakes: [(831, 'off road (cte -0.82)'), (831, 'hit CircuitLaunchPlasticWall'), (833, 'hit CircuitLaunchPlasticWall'), (840, 'off road (cte -0.75)'), (842, 'hit CircuitLaunchPlasticWall'), (892, 'hit Circ
+RESULT: FAIL
+### circuit_launch --model models/race3.pt
+lap {'lap': 1, 'seconds': 16.25, 'perfect': False, 'mistakes': [(258, 'off road (cte -0.78)'), (259, 'hit CircuitLaunchPlasticWall'), (260, 'hit CircuitLaunchPlasticWall'), (261, 'hit CircuitLaunchPlasticWall'), (262, 'h
+car is stuck, stopping
+lap 1:  16.25 s  mistakes: [(258, 'off road (cte -0.78)'), (259, 'hit CircuitLaunchPlasticWall'), (260, 'hit CircuitLaunchPlasticWall'), (261, 'hit CircuitLaunchPlasticWall'), (262, 'hit CircuitLaunchPlasticWall'), (264,
+unfinished lap mistakes: [(360, 'hit chair'), (368, 'hit chair'), (430, 'stuck')]
+RESULT: FAIL
+### circuit_launch --model models/race3.pt --speed-scale 0.9
+lap {'lap': 1, 'seconds': 15.9, 'perfect': True, 'mistakes': []}
+lap {'lap': 2, 'seconds': 14.8, 'perfect': True, 'mistakes': []}
+lap {'lap': 3, 'seconds': 15.0, 'perfect': True, 'mistakes': []}
+lap 1:  15.90 s  PERFECT
+lap 2:  14.80 s  PERFECT
+lap 3:  15.00 s  PERFECT
+RESULT: PASS
+### circuit_launch --model models/race3_cam.pt
+RESULT: FAIL
+### circuit_launch --model models/race2.pt
+lap {'lap': 1, 'seconds': 15.6, 'perfect': True, 'mistakes': []}
+lap {'lap': 2, 'seconds': 14.65, 'perfect': True, 'mistakes': []}
+lap {'lap': 3, 'seconds': 14.55, 'perfect': True, 'mistakes': []}
+lap 1:  15.60 s  PERFECT
+lap 2:  14.65 s  PERFECT
+lap 3:  14.55 s  PERFECT
+RESULT: PASS
+=================== 2) race4 on all tracks
+### race4 circuit_launch run 1
+lap 1:  15.45 s  PERFECT
+lap 2:  14.35 s  PERFECT
+lap 3:  14.40 s  PERFECT
+RESULT: PASS
+### race4 circuit_launch run 2
+lap 1:  15.40 s  PERFECT
+lap 2:  14.45 s  PERFECT
+lap 3:  14.60 s  PERFECT
+RESULT: PASS
+### race4 circuit_launch run 3
+lap 1:  15.35 s  PERFECT
+lap 2:  14.40 s  PERFECT
+lap 3:  14.40 s  PERFECT
+RESULT: PASS
+### race4 mini_monaco run 1
+lap 1:  20.05 s  PERFECT
+lap 2:  19.00 s  PERFECT
+lap 3:  19.00 s  PERFECT
+RESULT: PASS
+### race4 mini_monaco run 2
+lap 1:  20.00 s  PERFECT
+lap 2:  18.95 s  PERFECT
+lap 3:  18.95 s  PERFECT
+RESULT: PASS
+### race4 mini_monaco run 3
+lap 1:  20.05 s  PERFECT
+lap 2:  18.90 s  PERFECT
+lap 3:  18.95 s  PERFECT
+RESULT: PASS
+### race4 roboracingleague_1 run 1
+lap 1:  16.95 s  PERFECT
+lap 2:  16.05 s  PERFECT
+lap 3:  16.10 s  PERFECT
+RESULT: PASS
+### race4 warren run 1
+lap 1:  13.70 s  PERFECT
+lap 2:  12.70 s  PERFECT
+lap 3:  12.70 s  PERFECT
+RESULT: PASS
+### race4 generated_track run 1
+lap 1:   9.05 s  mistakes: [(107, 'off road (cte +0.45)'), (121, 'off road (cte -0.43)')]
+lap 2:   8.05 s  mistakes: [(270, 'off road (cte +0.45)')]
+lap 3:   8.05 s  mistakes: [(430, 'off road (cte +0.42)'), (446, 'off road (cte -0.43)')]
+RESULT: FAIL
+### race4 mountain_track run 1
+lap 1:  17.75 s  mistakes: [(62, 'off road (cte -0.65)')]
+lap 2:  16.80 s  mistakes: [(397, 'off road (cte -0.71)')]
+lap 3:  16.80 s  mistakes: [(733, 'off road (cte -0.70)')]
+RESULT: FAIL
+### race4 waveshare run 1
+lap 1:   4.95 s  PERFECT
+lap 2:   4.85 s  PERFECT
+lap 3:   4.80 s  PERFECT
+RESULT: PASS
+### race4 warehouse run 1
+lap 1:  12.85 s  PERFECT
+lap 2:  11.80 s  PERFECT
+lap 3:  11.85 s  PERFECT
+RESULT: PASS
+=================== 3) race5 on all tracks
+### race5 circuit_launch run 1
+lap 1:  15.30 s  PERFECT
+lap 2:  14.35 s  PERFECT
+lap 3:  14.35 s  PERFECT
+RESULT: PASS
+### race5 circuit_launch run 2
+lap 1:  15.50 s  PERFECT
+lap 2:  14.40 s  PERFECT
+lap 3:  14.20 s  PERFECT
+RESULT: PASS
+### race5 mini_monaco run 1
+lap 1:  20.00 s  PERFECT
+lap 2:  19.00 s  PERFECT
+lap 3:  18.90 s  PERFECT
+RESULT: PASS
+### race5 mini_monaco run 2
+lap 1:  20.15 s  PERFECT
+lap 2:  19.05 s  PERFECT
+lap 3:  19.05 s  PERFECT
+RESULT: PASS
+### race5 generated_track run 1
+lap 1:   9.15 s  PERFECT
+lap 2:   8.35 s  PERFECT
+lap 3:   8.30 s  PERFECT
+RESULT: PASS
+### race5 generated_track run 2
+lap 1:   9.20 s  PERFECT
+lap 2:   8.25 s  PERFECT
+lap 3:   8.30 s  PERFECT
+RESULT: PASS
+### race5 generated_track run 3
+lap 1:   9.10 s  PERFECT
+lap 2:   8.25 s  PERFECT
+lap 3:   8.25 s  PERFECT
+RESULT: PASS
+### race5 mountain_track run 1
+lap 1:  17.75 s  PERFECT
+lap 2:  16.65 s  PERFECT
+lap 3:  16.75 s  PERFECT
+RESULT: PASS
+### race5 mountain_track run 2
+lap 1:  17.75 s  PERFECT
+lap 2:  16.65 s  PERFECT
+lap 3:  16.75 s  PERFECT
+RESULT: PASS
+### race5 roboracingleague_1 run 1
+lap 1:  16.90 s  PERFECT
+lap 2:  16.05 s  PERFECT
+lap 3:  16.00 s  PERFECT
+RESULT: PASS
+### race5 warren run 1
+lap 1:  13.85 s  PERFECT
+lap 2:  12.85 s  PERFECT
+lap 3:  12.85 s  PERFECT
+RESULT: PASS
+### race5 waveshare run 1
+lap 1:   5.00 s  PERFECT
+lap 2:   4.85 s  PERFECT
+lap 3:   5.10 s  PERFECT
+RESULT: PASS
+### race5 warehouse run 1
+lap 1:  12.85 s  PERFECT
+lap 2:  11.85 s  PERFECT
+lap 3:  11.80 s  PERFECT
+RESULT: PASS
+=================== 4) race3 once more on circuit_launch, and race5_cam
+### race3 circuit_launch
+car is stuck, stopping
+lap 1:  16.40 s  mistakes: [(264, 'off road (cte -0.77)'), (264, 'hit CircuitLaunchPlasticWall'), (265, 'hit CircuitLaunchPlasticW
+unfinished lap mistakes: [(390, 'hit Plane'), (392, 'hit Plane'), (429, 'hit Plane'), (456, 'stuck')]
+RESULT: FAIL
+### race5_cam circuit_launch
+lap 1:  15.55 s  PERFECT
+lap 2:  14.70 s  PERFECT
+lap 3:  14.65 s  PERFECT
+RESULT: PASS
+### race5_cam mini_monaco
+lap 1:  20.00 s  PERFECT
+lap 2:  18.90 s  PERFECT
+lap 3:  18.95 s  PERFECT
+RESULT: PASS
+### race5_cam mountain_track
+lap 1:  17.85 s  PERFECT
+lap 2:  16.85 s  PERFECT
+lap 3:  16.85 s  PERFECT
+RESULT: PASS
+### race5_cam generated_track
+lap 1:   9.10 s  PERFECT
+lap 2:   8.15 s  PERFECT
+lap 3:   8.15 s  PERFECT
+RESULT: PASS
+=================== 5) race4 retests (generated_track, mountain_track), copied from the terminal
+### race4 generated_track speed 1.0 : FAIL (lap 1 off road +0.43, hit oak tree, stuck)
+### race4 generated_track speed 0.9 : PASS 9.30 / 8.55 / 8.50
+### race4 mountain_track speed 1.0 : FAIL (one off road per lap at segment 30, cte -0.65..-0.70, old edge -0.65)
+### race4 mountain_track speed 0.9 : FAIL (same place)
+(mountain left edge then checked in images and changed to -0.85)
+### race4 mountain_track speed 1.0 (a) : FAIL 17.85 / 16.80 / 16.75 (lap 3 off road -0.85)
+### race4 generated_track speed 1.0 (b) : FAIL 8.95 / 8.05 / 8.00 (lap 3 off road +0.41)
+### race4 generated_track speed 1.0 (c) : PASS 9.00 / 8.10 / 8.10
+### race4 generated_track speed 0.9 (d) : FAIL (off road +0.44, hit tree, stuck)

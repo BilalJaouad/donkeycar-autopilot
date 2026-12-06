@@ -132,11 +132,12 @@ Since then, the expert's settings are expressed in **pos units** (the car's phys
 | `expert.py` | The automatic driver (pure pursuit + speed plan) |
 | `drive.py` | Drives N laps on a track, with the expert or a trained CNN (`--model`), using the safety rules; logs every frame, the expert's labels included (+ images with `--images`) |
 | `survey_tracks.py` | One lap (or `--laps N`) on every track with the expert or `--model`, plus a summary table |
+| `race.py` | The race test: only the CNN drives, no safety rules; PASS if all laps are perfect |
 | `record_all.py` | Records the training data (expert clean + noisy laps, DAgger rounds), see `ML_PIPELINE.md` |
 | `dataset.py` | Cleaning rules, pre-processing, train/val/test split → `logs/dataset*.npz` |
 | `model.py` | The CNN (`DriveNet`) and `ModelDriver` used by `drive.py --model` |
 | `train.py` | Trains the CNN with augmentation → `models/NAME.pt` |
-| `models/` | Trained models: v1, v2, v3 (training tracks only), race1, race2, **race3 (best, all tracks)**, race3_cam (camera only) |
+| `models/` | Trained models: v1, v2, v3 (training tracks only), race1 to race4, **race5 (best, all tracks)**, race3_cam / race5_cam (camera only) |
 | `show_log.py` | Print a log as a table |
 | `plot_track.py` | Plot the track + car paths coloured by \|cte\| → `logs/track.png` |
 | `camera/` | Needed only by the teacher's `my_client.py` |

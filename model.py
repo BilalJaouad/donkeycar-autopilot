@@ -59,9 +59,13 @@ def throttle_from_target(v_target, speed):
 class ModelDriver:
     """Drives from the camera image (+ speed) with a trained DriveNet."""
 
-    def __init__(self, path, speed_scale=1.0):
-        """speed_scale < 1: drive at that fraction of the predicted target speed (safety margin)."""
+    def __init__(self, path, speed_scale=1.0, smooth=0.0):
+        """speed_scale < 1: drive at that fraction of the predicted target speed (safety margin).
+        smooth: 0 = use the network's steering as it is. 0.3 = keep 30% of the previous
+        steering and take 70% of the new one (less zig-zag, but reacts a bit later)."""
         self.speed_scale = speed_scale
+        self.smooth = smooth
+        self.last_steering = 0.0
         ckpt = torch.load(path, map_location="cpu")
         self.net = DriveNet(use_speed=ckpt["use_speed"])
         self.net.load_state_dict(ckpt["state"])
@@ -76,4 +80,6 @@ class ModelDriver:
             st, tg = self.net(x, torch.tensor([speed / MAX_SPEED], dtype=torch.float32))
         v_target = float(tg[0]) * MAX_SPEED
         throttle, brake = throttle_from_target(v_target * self.speed_scale, speed)
-        return float(st[0]), throttle, brake, v_target
+        steering = self.smooth * self.last_steering + (1 - self.smooth) * float(st[0])
+        self.last_steering = steering
+        return steering, throttle, brake, v_target

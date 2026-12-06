@@ -48,7 +48,13 @@ STUCK_FRAMES = 20     # 1 s
 # on warehouse it is the RIGHT lane (yellow centre line at -0.35, left edge -0.85).
 # Tracks not listed use +-off_road (0.41 = the white lines on roboracingleague_1).
 ROAD = {"warehouse": (-0.85, 0.35), "mini_monaco": (-0.5, 0.5),
-        "circuit_launch": (-0.75, 0.75), "mountain_track": (-0.65, 0.75)}
+        "circuit_launch": (-0.75, 0.75),
+        # mountain_track: -0.65 was measured on a narrow part. In the corner at segments
+        # 30-32 the car at -0.81 is still inside the white left line (logs/mountain_corner_race4.png)
+        "mountain_track": (-0.85, 0.75),
+        # generated_track: measured roughly at node 60 (logs/road_width_generated_track.png):
+        # +0.45 is already on the grass, -0.6 is still on the road. So we keep 0.41 on the right.
+        "generated_track": (-0.6, 0.41)}
 
 
 def settle(link, frames=10):

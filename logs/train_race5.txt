@@ -1,0 +1,24 @@
+﻿train 30423, val 5726, test 0 frames
+parameters: 383,378
+baseline val: steering MAE 0.274, target speed MAE 0.79 pos/s
+epoch  1  train loss 0.1052  val loss 0.0487  val steering MAE 0.138  val speed MAE 0.42  (32s)  <- saved
+epoch  2  train loss 0.0403  val loss 0.0390  val steering MAE 0.115  val speed MAE 0.36  (33s)  <- saved
+epoch  3  train loss 0.0285  val loss 0.0287  val steering MAE 0.091  val speed MAE 0.33  (32s)  <- saved
+epoch  4  train loss 0.0233  val loss 0.0298  val steering MAE 0.092  val speed MAE 0.34  (32s)
+epoch  5  train loss 0.0205  val loss 0.0282  val steering MAE 0.091  val speed MAE 0.31  (32s)  <- saved
+epoch  6  train loss 0.0185  val loss 0.0304  val steering MAE 0.096  val speed MAE 0.29  (33s)
+epoch  7  train loss 0.0170  val loss 0.0276  val steering MAE 0.082  val speed MAE 0.29  (32s)  <- saved
+epoch  8  train loss 0.0162  val loss 0.0267  val steering MAE 0.084  val speed MAE 0.28  (34s)  <- saved
+epoch  9  train loss 0.0149  val loss 0.0256  val steering MAE 0.086  val speed MAE 0.27  (43s)  <- saved
+epoch 10  train loss 0.0145  val loss 0.0252  val steering MAE 0.080  val speed MAE 0.29  (32s)  <- saved
+epoch 11  train loss 0.0139  val loss 0.0255  val steering MAE 0.083  val speed MAE 0.27  (36s)
+epoch 12  train loss 0.0131  val loss 0.0255  val steering MAE 0.085  val speed MAE 0.28  (33s)
+epoch 13  train loss 0.0126  val loss 0.0255  val steering MAE 0.079  val speed MAE 0.27  (33s)
+epoch 14  train loss 0.0120  val loss 0.0238  val steering MAE 0.078  val speed MAE 0.28  (38s)  <- saved
+epoch 15  train loss 0.0120  val loss 0.0238  val steering MAE 0.079  val speed MAE 0.27  (44s)
+epoch 16  train loss 0.0114  val loss 0.0249  val steering MAE 0.078  val speed MAE 0.27  (32s)
+epoch 17  train loss 0.0112  val loss 0.0241  val steering MAE 0.077  val speed MAE 0.27  (32s)
+epoch 18  train loss 0.0112  val loss 0.0229  val steering MAE 0.074  val speed MAE 0.27  (32s)  <- saved
+epoch 19  train loss 0.0111  val loss 0.0241  val steering MAE 0.076  val speed MAE 0.27  (31s)
+epoch 20  train loss 0.0111  val loss 0.0239  val steering MAE 0.076  val speed MAE 0.26  (32s)
+best epoch 18
