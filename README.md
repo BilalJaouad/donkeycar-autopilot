@@ -1,6 +1,8 @@
 # Donkey Car: a CNN that drives from the camera
 
-University ML project (teacher: Réda DEHAK). A car in the Donkey Car simulator (`donkey_sim.exe`, SDSandbox) must do fast, clean laps on tracks chosen by the teacher.
+**Team Transformers Prime:** Wendmanegda Barthélémy KABORE, Mohamed HAJJI, Bilal JAOUAD, Marouane ZEMRANI, Yassine HANNANE.
+
+University Deep Learning project (teacher: Réda DEHAK). A car in the Donkey Car simulator (`donkey_sim.exe`, SDSandbox) must do fast, clean laps on tracks chosen by the teacher.
 
 **Approach: behavioural cloning.**
 1. An automatic **expert** driver drives perfectly. It knows the car's exact position and the track's centre line.
