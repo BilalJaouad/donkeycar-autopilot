@@ -1,4 +1,4 @@
-# PixelPilot 🏎️
+# Donkey Car Autopilot
 
 **A self-driving race car that learns to drive from a 160×120 camera image, with a small CNN, behavioural cloning and DAgger.**
 
