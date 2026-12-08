@@ -1,15 +1,64 @@
-# Donkey Car: a CNN that drives from the camera
+# PixelPilot 🏎️
 
-**Team Transformers Prime:** Wendmanegda Barthélémy KABORE, Mohamed HAJJI, Bilal JAOUAD, Marouane ZEMRANI, Yassine HANNANE.
+**A self-driving race car that learns to drive from a 160×120 camera image, with a small CNN, behavioural cloning and DAgger.**
 
-Deep Learning project (teacher: Réda DEHAK). A car in the Donkey Car simulator (`donkey_sim.exe`, SDSandbox) must do fast, clean laps on tracks chosen by the teacher.
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-CNN-EE4C2C?logo=pytorch&logoColor=white)
+![Simulator](https://img.shields.io/badge/Donkey%20Car-SDSandbox-yellow)
+![Race test](https://img.shields.io/badge/race%20test-13%2F13%20passed-brightgreen)
+![Perfect laps](https://img.shields.io/badge/perfect%20laps-39%2F39-brightgreen)
 
-**Approach: behavioural cloning.**
-1. An automatic **expert** driver drives perfectly. It knows the car's exact position and the track's centre line.
-2. We record what the car's **camera sees**, together with what the expert **decides**.
-3. A small **CNN** learns to make the same decisions from the image alone.
+![What the car sees on the 8 tracks, with the best lap time of the final model](docs/banner.png)
 
-**Status:** the best model, `models/race5.pt`, passed the race test (`race.py`: 3 laps, only the CNN drives, nobody helps) on all 8 tracks, 13 runs out of 13, 39 perfect laps, at about the expert's lap times. The details are in [ML_PIPELINE.md](ML_PIPELINE.md) and the report (`report/report.pdf`).
+*What the car's camera sees on each of the 8 tracks, with the final model's best lap time. The CNN gets only this image (plus the car's speed) and decides the steering and the speed, 20 times per second.*
+
+## Results
+
+The final model, `models/race5.pt`, has to drive **3 laps in a row with no help**: no reset, no teleport, any mistake fails the run (`race.py`).
+
+| Track | Runs passed | Perfect laps | Best lap |
+|---|:-:|:-:|:-:|
+| circuit_launch | 2 / 2 | 6 / 6 | 14.20 s |
+| mini_monaco | 2 / 2 | 6 / 6 | 18.90 s |
+| mountain_track | 2 / 2 | 6 / 6 | 16.65 s |
+| generated_track | 3 / 3 | 9 / 9 | 8.25 s |
+| roboracingleague_1 | 1 / 1 | 3 / 3 | 16.00 s |
+| warren | 1 / 1 | 3 / 3 | 12.85 s |
+| warehouse | 1 / 1 | 3 / 3 | 11.80 s |
+| waveshare | 1 / 1 | 3 / 3 | 4.85 s |
+| **Total** | **13 / 13** | **39 / 39** | about the expert's lap times |
+
+(Raw output: [`logs/race_tests.txt`](logs/race_tests.txt).)
+
+## How it works
+
+1. **An expert driver.** A hand-written driver (pure pursuit steering + a speed plan) knows the car's exact position and the track's centre line, so it drives perfectly. It only exists to **write the labels**.
+2. **Data.** We record what the camera sees together with what the expert decides: **41,000 images on 8 tracks**. Some runs have random steering pushes, so the model also sees how to **recover** when it is off-centre.
+3. **A small CNN** (383k parameters) learns to output the steering and a target speed **from the image alone**. It is trained with augmentation: mirror flips, colour changes and noise.
+4. **DAgger.** The CNN drives and the expert corrects it frame by frame. The CNN then learns from **its own mistakes**. This was the biggest improvement: the number of times the car had to be put back on the road fell from 23 to 2, and the final model makes no mistake in the race test.
+
+![Before and after: race3 crashes in the S-bend of circuit_launch, race5 does 3 perfect laps](report/figures/races.png)
+
+*Distance to the centre line (blue) and steering (orange). Top: an older model leaves the road in the S-bend of circuit_launch. Bottom: after two more DAgger rounds with pushes, race5 stays inside the edges (red) for 3 laps.*
+
+## Quick start
+
+```
+pip install -r requirements.txt
+# start donkey_sim.exe and leave it on its menu, then:
+python race.py --scene mini_monaco --laps 3
+```
+
+The full story, with what failed and why, is in the report ([`report/report.pdf`](report/report.pdf)) and in [ML_PIPELINE.md](ML_PIPELINE.md).
+
+## Team
+
+**Transformers Prime**: Wendmanegda Barthélémy KABORE, Mohamed HAJJI, Bilal JAOUAD, Marouane ZEMRANI, Yassine HANNANE.
+Deep Learning project (course of Réda DEHAK).
+
+---
+
+# Developer guide
 
 | Document | What it explains |
 |---|---|
@@ -79,6 +128,7 @@ expert.py  --drives-->  record_all.py / drive.py  --images + labels-->  logs/dat
 | `drive.py` | Drives N laps (expert, or CNN with `--model`), applies the safety rules, logs every frame |
 | `race.py` | **The race test**: only the CNN drives, no safety rules, counts perfect laps |
 | `make_figures.py` | Makes the report's figures (`report/figures/`) |
+| `make_banner.py` | Makes the picture at the top of this README (`docs/banner.png`, needs the recorded data) |
 | `record_all.py` | Records the training data on every track (clean, noisy and DAgger runs) |
 | `dataset.py` | Cleaning rules, crop/resize, train/val/test split → `logs/dataset*.npz` |
 | `model.py` | The CNN (`DriveNet`) and `ModelDriver` (the CNN as a driver) |
@@ -97,6 +147,7 @@ expert.py  --drives-->  record_all.py / drive.py  --images + labels-->  logs/dat
 | `logs/data_<scene>_<kind>/` + `.jsonl` | **The recorded dataset**: one JPG per frame + one JSON line per frame (labels, telemetry). 41k images, ~190 MB | **no**: see §5 |
 | `logs/dataset*.npz` | Pre-processed dataset cache, rebuilt by `dataset.py` | no |
 | `logs/survey_*.jsonl`, other `logs/*.jsonl` | Per-frame logs of evaluation/experiment runs | no (re-created by running) |
+| `docs/` | Pictures for this README | yes |
 | `camera/` | Where the teacher's `my_client.py` saves its images. The images you may see there come from one test run of that client. They aren't training data (one is a 0-byte file: the client was stopped while writing it) | only empty |
 
 ### The data runs: `clean`, `noisy`, `dagger1`–`dagger6`
