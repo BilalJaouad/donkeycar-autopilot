@@ -1,0 +1,22 @@
+serie,scene,statut,tours,chronos_s,tours_propres,observation
+tous_20261208_112241,circuit_launch,non execute,0,,0,connexion refusee
+tous_20261208_112241,generated_road,non execute,0,,0,connexion refusee
+tous_20261208_112241,generated_track,non execute,0,,0,connexion refusee
+tous_20261208_112241,mini_monaco,FAIL,1,19.80,1,telemetrie interrompue
+tous_20261208_112241,mountain_track,non execute,0,,0,connexion refusee
+tous_20261208_112241,roboracingleague_1,non execute,0,,0,connexion refusee
+tous_20261208_112241,sparkfun_avc,non execute,0,,0,connexion refusee
+tous_20261208_112241,warehouse,non execute,0,,0,connexion refusee
+tous_20261208_112241,warren,non execute,0,,0,connexion refusee
+tous_20261208_112241,waveshare,non execute,0,,0,connexion refusee
+tous_20261208_112820,circuit_launch,PASS,3,15.45 / 14.35 / 14.45,3,
+tous_20261208_112820,generated_road,FAIL,0,,0,telemetrie interrompue
+tous_20261208_112820,generated_track,PASS,3,9.10 / 8.30 / 8.30,3,
+tous_20261208_112820,mini_monaco,FAIL,2,20.10 / 19.05,2,telemetrie interrompue
+tous_20261208_112820,mini_monaco_reprise,FAIL,0,,0,
+tous_20261208_112820,mountain_track,PASS,3,17.70 / 16.75 / 16.70,3,
+tous_20261208_112820,roboracingleague_1,PASS,3,16.60 / 15.85 / 15.75,3,
+tous_20261208_112820,sparkfun_avc,FAIL,0,,0,contact HayBale et immobilisation
+tous_20261208_112820,warehouse,PASS,3,12.80 / 11.85 / 11.80,3,
+tous_20261208_112820,warren,PASS,3,13.65 / 12.55 / 12.65,3,
+tous_20261208_112820,waveshare,PASS,3,4.80 / 4.90 / 4.80,3,

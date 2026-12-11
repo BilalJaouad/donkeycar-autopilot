@@ -1,0 +1,175 @@
+{
+  "baseline_method": "Previous PID via direct telemetry with Unity cone monitoring, up to 38 s per scene. Separate random scene loads.",
+  "baseline": [
+    {
+      "scene": "circuit_launch",
+      "seconds": 22.969,
+      "average_m_s": 1.585,
+      "peak_m_s": 2.077,
+      "last_contact": "cone"
+    },
+    {
+      "scene": "generated_track",
+      "seconds": 38.0,
+      "average_m_s": 1.581,
+      "peak_m_s": 1.936,
+      "last_contact": "none"
+    },
+    {
+      "scene": "warehouse",
+      "seconds": 38.015,
+      "average_m_s": 1.726,
+      "peak_m_s": 2.086,
+      "last_contact": "none"
+    }
+  ],
+  "final_method": "Installed dashboard with random cones enabled and cone contacts monitored by Unity PrivateAPI. Two fresh loads per circuit. Failure on any contact, reset, abs(CTE)>5, zero laps or a sustained stop.",
+  "runs": [
+    {
+      "label": "clearance",
+      "scene": "circuit_launch",
+      "cruise": 6.0,
+      "random_cones": true,
+      "private_api": true,
+      "seconds": 42.17,
+      "distance_m": 123.93,
+      "avg_m_s": 2.942,
+      "peak_m_s": 4.36,
+      "max_cte": 3.948,
+      "collisions": 0,
+      "offtrack": 0,
+      "interventions": 3,
+      "laps": 2,
+      "phases": [
+        "None",
+        "avoiding",
+        "clear"
+      ],
+      "min_distance_in_4s_after_start_m": 7.88,
+      "end_speed_m_s": 3.24026226997375,
+      "resets": 0,
+      "passed": true
+    },
+    {
+      "label": "clearance",
+      "scene": "warehouse",
+      "cruise": 6.0,
+      "random_cones": true,
+      "private_api": true,
+      "seconds": 42.12,
+      "distance_m": 146.07,
+      "avg_m_s": 3.469,
+      "peak_m_s": 4.826,
+      "max_cte": 3.5,
+      "collisions": 0,
+      "offtrack": 0,
+      "interventions": 5,
+      "laps": 3,
+      "phases": [
+        "avoiding",
+        "clear"
+      ],
+      "min_distance_in_4s_after_start_m": 11.372,
+      "end_speed_m_s": 2.95710730552673,
+      "resets": 0,
+      "passed": true
+    },
+    {
+      "label": "clearance",
+      "scene": "generated_track",
+      "cruise": 6.0,
+      "random_cones": true,
+      "private_api": true,
+      "seconds": 42.06,
+      "distance_m": 129.95,
+      "avg_m_s": 3.088,
+      "peak_m_s": 4.346,
+      "max_cte": 1.784,
+      "collisions": 0,
+      "offtrack": 0,
+      "interventions": 0,
+      "laps": 4,
+      "phases": [
+        "clear"
+      ],
+      "min_distance_in_4s_after_start_m": 11.583,
+      "end_speed_m_s": 2.82270526885986,
+      "resets": 0,
+      "passed": true
+    },
+    {
+      "label": "clearance",
+      "scene": "circuit_launch",
+      "cruise": 6.0,
+      "random_cones": true,
+      "private_api": true,
+      "seconds": 42.06,
+      "distance_m": 126.03,
+      "avg_m_s": 2.996,
+      "peak_m_s": 4.35,
+      "max_cte": 3.948,
+      "collisions": 0,
+      "offtrack": 0,
+      "interventions": 5,
+      "laps": 2,
+      "phases": [
+        "avoiding",
+        "clear"
+      ],
+      "min_distance_in_4s_after_start_m": 9.694,
+      "end_speed_m_s": 3.43749809265137,
+      "resets": 0,
+      "passed": true
+    },
+    {
+      "label": "clearance",
+      "scene": "warehouse",
+      "cruise": 6.0,
+      "random_cones": true,
+      "private_api": true,
+      "seconds": 42.06,
+      "distance_m": 146.34,
+      "avg_m_s": 3.484,
+      "peak_m_s": 4.819,
+      "max_cte": 3.332,
+      "collisions": 0,
+      "offtrack": 0,
+      "interventions": 5,
+      "laps": 3,
+      "phases": [
+        "avoiding",
+        "clear"
+      ],
+      "min_distance_in_4s_after_start_m": 11.584,
+      "end_speed_m_s": 2.13938021659851,
+      "resets": 0,
+      "passed": true
+    },
+    {
+      "label": "clearance",
+      "scene": "generated_track",
+      "cruise": 6.0,
+      "random_cones": true,
+      "private_api": true,
+      "seconds": 42.12,
+      "distance_m": 130.11,
+      "avg_m_s": 3.09,
+      "peak_m_s": 4.347,
+      "max_cte": 1.761,
+      "collisions": 0,
+      "offtrack": 0,
+      "interventions": 0,
+      "laps": 4,
+      "phases": [
+        "clear"
+      ],
+      "min_distance_in_4s_after_start_m": 11.556,
+      "end_speed_m_s": 2.81339478492737,
+      "resets": 0,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "total_distance_m": 802.43,
+  "lap_count": 18
+}
