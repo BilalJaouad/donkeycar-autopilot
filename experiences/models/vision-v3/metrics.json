@@ -1,0 +1,120 @@
+{
+  "best_epoch": 28,
+  "validation": {
+    "mae": 0.17212436664452013,
+    "rmse": 0.23232471464225368,
+    "p95_abs_error": 0.49442659132182576,
+    "samples": 872,
+    "turn_mae": 0.18346732560989876,
+    "straight_baseline_mae": 0.43255341053009033,
+    "preview_mae": 0.22253516810947035
+  },
+  "device": "cpu",
+  "elapsed_seconds": 457.375,
+  "parameters": 130154,
+  "train_manifest_sha256": "14ce3a382c083dee885e0a5d4f3eebf67832502f23bc3ee8e37c1efcf3cbe31e",
+  "train_samples": 15245,
+  "dataset_audit": {
+    "preprocess": {
+      "input_shape": [
+        120,
+        160,
+        3
+      ],
+      "crop_top": 24,
+      "width": 96,
+      "height": 64,
+      "color": "RGB",
+      "normalization": "float32 / 255 - 0.5"
+    },
+    "scene": "generated_track",
+    "throttle": 0.16,
+    "seed": 42,
+    "base_train": {
+      "dataset": "datasets\\vision-v2",
+      "train_samples": 10040,
+      "excluded": "all validation and test samples"
+    },
+    "counts": {
+      "train": 15245,
+      "validation": 872,
+      "test": 867
+    },
+    "rejected": {
+      "stationary_or_startup": 125
+    },
+    "sessions": {
+      "raw/20261109-211358-585771/episode-03": "test",
+      "raw/20261109-211358-585771/episode-04": "validation",
+      "raw/20261109-211358-585771/episode-02": "train",
+      "raw/20261109-211358-585771/episode-07": "train",
+      "raw/20261109-211358-585771/episode-06": "train",
+      "raw/20261109-211358-585771/episode-01": "train",
+      "raw/20261109-211358-585771/episode-05": "train",
+      "raw/20261109-211358-585771/episode-00": "train",
+      "base/raw/20261109-154229-360972/episode-05": "train",
+      "base/raw/20261109-154229-360972/episode-04": "train",
+      "base/raw/20261109-154229-360972/episode-01": "train",
+      "base/raw/20261109-154229-360972/episode-00": "train",
+      "base/base/raw/20261109-152024-834670/episode-02": "train",
+      "base/base/raw/20261109-152024-834670/episode-07": "train",
+      "base/base/raw/20261109-152024-834670/episode-06": "train",
+      "base/base/raw/20261109-152024-834670/episode-01": "train",
+      "base/base/raw/20261109-152024-834670/episode-05": "train",
+      "base/base/raw/20261109-152024-834670/episode-00": "train"
+    },
+    "histogram": {
+      "train": [
+        1312,
+        2241,
+        1299,
+        1456,
+        1571,
+        2925,
+        4441
+      ],
+      "validation": [
+        88,
+        118,
+        75,
+        95,
+        73,
+        173,
+        250
+      ],
+      "test": [
+        112,
+        110,
+        56,
+        90,
+        61,
+        166,
+        272
+      ]
+    },
+    "histogram_edges": [
+      -1,
+      -0.5,
+      -0.2,
+      -0.05,
+      0.05,
+      0.2,
+      0.5,
+      1
+    ],
+    "limitation": "Separate sessions on the SAME circuit. Not a test of generalization to unseen tracks."
+  },
+  "torch_version": "2.15.0+cpu",
+  "representation": "lane_maps_v1",
+  "outputs": 2,
+  "cruise_throttle": 0.26,
+  "hyperparameters": {
+    "epochs": 35,
+    "batch_size": 64,
+    "seed": 42,
+    "optimizer": "AdamW",
+    "loss": "SmoothL1 beta=0.1",
+    "augmentation": "horizontal flip with negated steering, brightness"
+  },
+  "scope": "Steering from one camera image; simulator only; adaptive throttle from predicted turn if enabled."
+}

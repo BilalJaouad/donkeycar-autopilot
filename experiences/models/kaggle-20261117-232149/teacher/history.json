@@ -1,0 +1,872 @@
+[
+  {
+    "epoch": 1,
+    "loss": 0.05434738099575043,
+    "validation": {
+      "mae": 0.07720062881708145,
+      "rmse": 0.10832073539495468,
+      "p95_error": 0.215806245803833,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 589,
+          "mae": 0.07901177555322647,
+          "baseline_mae": 0.35966619849205017
+        },
+        "generated_track": {
+          "samples": 593,
+          "mae": 0.09305056929588318,
+          "baseline_mae": 0.39821380376815796
+        },
+        "warehouse": {
+          "samples": 592,
+          "mae": 0.05952192470431328,
+          "baseline_mae": 0.3289457857608795
+        }
+      },
+      "macro_mae": 0.07719475651780765,
+      "preview_mae": 0.11600616574287415
+    },
+    "elapsed_seconds": 11.011560632999988,
+    "lr": 5e-05
+  },
+  {
+    "epoch": 2,
+    "loss": 0.04183667525649071,
+    "validation": {
+      "mae": 0.07214097678661346,
+      "rmse": 0.10231886059045792,
+      "p95_error": 0.206552654504776,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 589,
+          "mae": 0.07682469487190247,
+          "baseline_mae": 0.35966619849205017
+        },
+        "generated_track": {
+          "samples": 593,
+          "mae": 0.08272842317819595,
+          "baseline_mae": 0.39821380376815796
+        },
+        "warehouse": {
+          "samples": 592,
+          "mae": 0.05687566101551056,
+          "baseline_mae": 0.3289457857608795
+        }
+      },
+      "macro_mae": 0.07214292635520299,
+      "preview_mae": 0.10915051400661469
+    },
+    "elapsed_seconds": 16.325387226000004,
+    "lr": 5e-05
+  },
+  {
+    "epoch": 3,
+    "loss": 0.03635468706488609,
+    "validation": {
+      "mae": 0.07071419060230255,
+      "rmse": 0.10014078766107559,
+      "p95_error": 0.20527492463588715,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 589,
+          "mae": 0.07646205276250839,
+          "baseline_mae": 0.35966619849205017
+        },
+        "generated_track": {
+          "samples": 593,
+          "mae": 0.07972317188978195,
+          "baseline_mae": 0.39821380376815796
+        },
+        "warehouse": {
+          "samples": 592,
+          "mae": 0.05597125366330147,
+          "baseline_mae": 0.3289457857608795
+        }
+      },
+      "macro_mae": 0.07071882610519727,
+      "preview_mae": 0.10651924461126328
+    },
+    "elapsed_seconds": 21.531607957999995,
+    "lr": 5e-05
+  },
+  {
+    "epoch": 4,
+    "loss": 0.031620096415281296,
+    "validation": {
+      "mae": 0.06901808828115463,
+      "rmse": 0.09781248867511749,
+      "p95_error": 0.19645418226718903,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 589,
+          "mae": 0.07313574105501175,
+          "baseline_mae": 0.35966619849205017
+        },
+        "generated_track": {
+          "samples": 593,
+          "mae": 0.07916070520877838,
+          "baseline_mae": 0.39821380376815796
+        },
+        "warehouse": {
+          "samples": 592,
+          "mae": 0.05476156622171402,
+          "baseline_mae": 0.3289457857608795
+        }
+      },
+      "macro_mae": 0.06901933749516805,
+      "preview_mae": 0.1040445864200592
+    },
+    "elapsed_seconds": 27.026208591,
+    "lr": 5e-05
+  },
+  {
+    "epoch": 5,
+    "loss": 0.029573827981948853,
+    "validation": {
+      "mae": 0.06869658082723618,
+      "rmse": 0.09805967658758163,
+      "p95_error": 0.20114071667194366,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 589,
+          "mae": 0.0740472674369812,
+          "baseline_mae": 0.35966619849205017
+        },
+        "generated_track": {
+          "samples": 593,
+          "mae": 0.07771451026201248,
+          "baseline_mae": 0.39821380376815796
+        },
+        "warehouse": {
+          "samples": 592,
+          "mae": 0.05433983355760574,
+          "baseline_mae": 0.3289457857608795
+        }
+      },
+      "macro_mae": 0.06870053708553314,
+      "preview_mae": 0.10263732075691223
+    },
+    "elapsed_seconds": 32.42847222,
+    "lr": 5e-05
+  },
+  {
+    "epoch": 6,
+    "loss": 0.026386916637420654,
+    "validation": {
+      "mae": 0.06725895404815674,
+      "rmse": 0.09466502815485,
+      "p95_error": 0.19493326544761658,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 589,
+          "mae": 0.07130898535251617,
+          "baseline_mae": 0.35966619849205017
+        },
+        "generated_track": {
+          "samples": 593,
+          "mae": 0.0762149915099144,
+          "baseline_mae": 0.39821380376815796
+        },
+        "warehouse": {
+          "samples": 592,
+          "mae": 0.05425829440355301,
+          "baseline_mae": 0.3289457857608795
+        }
+      },
+      "macro_mae": 0.0672607570886612,
+      "preview_mae": 0.10298921167850494
+    },
+    "elapsed_seconds": 37.949788009,
+    "lr": 5e-05
+  },
+  {
+    "epoch": 7,
+    "loss": 0.025256017223000526,
+    "validation": {
+      "mae": 0.06588615477085114,
+      "rmse": 0.09356822818517685,
+      "p95_error": 0.18795152008533478,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 589,
+          "mae": 0.07028493285179138,
+          "baseline_mae": 0.35966619849205017
+        },
+        "generated_track": {
+          "samples": 593,
+          "mae": 0.07529682666063309,
+          "baseline_mae": 0.39821380376815796
+        },
+        "warehouse": {
+          "samples": 592,
+          "mae": 0.0520830899477005,
+          "baseline_mae": 0.3289457857608795
+        }
+      },
+      "macro_mae": 0.06588828315337499,
+      "preview_mae": 0.09952805191278458
+    },
+    "elapsed_seconds": 43.35697448299999,
+    "lr": 5e-05
+  },
+  {
+    "epoch": 8,
+    "loss": 0.023128243163228035,
+    "validation": {
+      "mae": 0.06600112468004227,
+      "rmse": 0.09325383603572845,
+      "p95_error": 0.1959613710641861,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 589,
+          "mae": 0.07101061195135117,
+          "baseline_mae": 0.35966619849205017
+        },
+        "generated_track": {
+          "samples": 593,
+          "mae": 0.07566139101982117,
+          "baseline_mae": 0.39821380376815796
+        },
+        "warehouse": {
+          "samples": 592,
+          "mae": 0.05134044960141182,
+          "baseline_mae": 0.3289457857608795
+        }
+      },
+      "macro_mae": 0.06600415085752805,
+      "preview_mae": 0.10096094012260437
+    },
+    "elapsed_seconds": 48.885996293000005,
+    "lr": 5e-05
+  },
+  {
+    "epoch": 9,
+    "loss": 0.02173786051571369,
+    "validation": {
+      "mae": 0.06638412177562714,
+      "rmse": 0.09342184662818909,
+      "p95_error": 0.19618050754070282,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 589,
+          "mae": 0.07012409716844559,
+          "baseline_mae": 0.35966619849205017
+        },
+        "generated_track": {
+          "samples": 593,
+          "mae": 0.07653824239969254,
+          "baseline_mae": 0.39821380376815796
+        },
+        "warehouse": {
+          "samples": 592,
+          "mae": 0.052491821348667145,
+          "baseline_mae": 0.3289457857608795
+        }
+      },
+      "macro_mae": 0.06638472030560176,
+      "preview_mae": 0.10072273015975952
+    },
+    "elapsed_seconds": 54.21736536499998,
+    "lr": 5e-05
+  },
+  {
+    "epoch": 10,
+    "loss": 0.020174138247966766,
+    "validation": {
+      "mae": 0.0666155219078064,
+      "rmse": 0.09400099515914917,
+      "p95_error": 0.19039812684059143,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 589,
+          "mae": 0.07162540405988693,
+          "baseline_mae": 0.35966619849205017
+        },
+        "generated_track": {
+          "samples": 593,
+          "mae": 0.0755588635802269,
+          "baseline_mae": 0.39821380376815796
+        },
+        "warehouse": {
+          "samples": 592,
+          "mae": 0.05267257243394852,
+          "baseline_mae": 0.3289457857608795
+        }
+      },
+      "macro_mae": 0.06661894669135411,
+      "preview_mae": 0.09987955540418625
+    },
+    "elapsed_seconds": 59.77127558000001,
+    "lr": 5e-05
+  },
+  {
+    "epoch": 11,
+    "loss": 0.01855006255209446,
+    "validation": {
+      "mae": 0.0662187859416008,
+      "rmse": 0.09406472742557526,
+      "p95_error": 0.19053950905799866,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 589,
+          "mae": 0.07117112725973129,
+          "baseline_mae": 0.35966619849205017
+        },
+        "generated_track": {
+          "samples": 593,
+          "mae": 0.07564358413219452,
+          "baseline_mae": 0.39821380376815796
+        },
+        "warehouse": {
+          "samples": 592,
+          "mae": 0.0518508218228817,
+          "baseline_mae": 0.3289457857608795
+        }
+      },
+      "macro_mae": 0.06622184440493584,
+      "preview_mae": 0.09910368174314499
+    },
+    "elapsed_seconds": 65.104774448,
+    "lr": 2.5e-05
+  },
+  {
+    "epoch": 12,
+    "loss": 0.017319735139608383,
+    "validation": {
+      "mae": 0.0651421770453453,
+      "rmse": 0.09243986755609512,
+      "p95_error": 0.1919855773448944,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 589,
+          "mae": 0.06916114687919617,
+          "baseline_mae": 0.35966619849205017
+        },
+        "generated_track": {
+          "samples": 593,
+          "mae": 0.07486128062009811,
+          "baseline_mae": 0.39821380376815796
+        },
+        "warehouse": {
+          "samples": 592,
+          "mae": 0.05140804126858711,
+          "baseline_mae": 0.3289457857608795
+        }
+      },
+      "macro_mae": 0.0651434895892938,
+      "preview_mae": 0.09881375730037689
+    },
+    "elapsed_seconds": 70.46538814600001,
+    "lr": 2.5e-05
+  },
+  {
+    "epoch": 13,
+    "loss": 0.016281291842460632,
+    "validation": {
+      "mae": 0.06524565815925598,
+      "rmse": 0.09226133674383163,
+      "p95_error": 0.1916039139032364,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 589,
+          "mae": 0.06933127343654633,
+          "baseline_mae": 0.35966619849205017
+        },
+        "generated_track": {
+          "samples": 593,
+          "mae": 0.07545957714319229,
+          "baseline_mae": 0.39821380376815796
+        },
+        "warehouse": {
+          "samples": 592,
+          "mae": 0.0509495809674263,
+          "baseline_mae": 0.3289457857608795
+        }
+      },
+      "macro_mae": 0.06524681051572163,
+      "preview_mae": 0.0989607647061348
+    },
+    "elapsed_seconds": 75.83518594200001,
+    "lr": 2.5e-05
+  },
+  {
+    "epoch": 14,
+    "loss": 0.015850089490413666,
+    "validation": {
+      "mae": 0.0655810609459877,
+      "rmse": 0.0924229696393013,
+      "p95_error": 0.1910184621810913,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 589,
+          "mae": 0.06940095871686935,
+          "baseline_mae": 0.35966619849205017
+        },
+        "generated_track": {
+          "samples": 593,
+          "mae": 0.07595761120319366,
+          "baseline_mae": 0.39821380376815796
+        },
+        "warehouse": {
+          "samples": 592,
+          "mae": 0.05138644576072693,
+          "baseline_mae": 0.3289457857608795
+        }
+      },
+      "macro_mae": 0.06558167189359665,
+      "preview_mae": 0.0992717519402504
+    },
+    "elapsed_seconds": 81.2437822,
+    "lr": 2.5e-05
+  },
+  {
+    "epoch": 15,
+    "loss": 0.0150479506701231,
+    "validation": {
+      "mae": 0.06483244895935059,
+      "rmse": 0.09243185818195343,
+      "p95_error": 0.18732000887393951,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 589,
+          "mae": 0.06923305988311768,
+          "baseline_mae": 0.35966619849205017
+        },
+        "generated_track": {
+          "samples": 593,
+          "mae": 0.07470212876796722,
+          "baseline_mae": 0.39821380376815796
+        },
+        "warehouse": {
+          "samples": 592,
+          "mae": 0.050567783415317535,
+          "baseline_mae": 0.3289457857608795
+        }
+      },
+      "macro_mae": 0.06483432402213414,
+      "preview_mae": 0.0992538332939148
+    },
+    "elapsed_seconds": 86.77222083800001,
+    "lr": 2.5e-05
+  },
+  {
+    "epoch": 16,
+    "loss": 0.014277027919888496,
+    "validation": {
+      "mae": 0.06489469856023788,
+      "rmse": 0.09204654395580292,
+      "p95_error": 0.1934051811695099,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 589,
+          "mae": 0.06872972100973129,
+          "baseline_mae": 0.35966619849205017
+        },
+        "generated_track": {
+          "samples": 593,
+          "mae": 0.07599914073944092,
+          "baseline_mae": 0.39821380376815796
+        },
+        "warehouse": {
+          "samples": 592,
+          "mae": 0.049955908209085464,
+          "baseline_mae": 0.3289457857608795
+        }
+      },
+      "macro_mae": 0.06489492331941922,
+      "preview_mae": 0.09939848631620407
+    },
+    "elapsed_seconds": 92.228811189,
+    "lr": 2.5e-05
+  },
+  {
+    "epoch": 17,
+    "loss": 0.014024806208908558,
+    "validation": {
+      "mae": 0.06454731523990631,
+      "rmse": 0.0916825383901596,
+      "p95_error": 0.18874670565128326,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 589,
+          "mae": 0.06818640977144241,
+          "baseline_mae": 0.35966619849205017
+        },
+        "generated_track": {
+          "samples": 593,
+          "mae": 0.0756353884935379,
+          "baseline_mae": 0.39821380376815796
+        },
+        "warehouse": {
+          "samples": 592,
+          "mae": 0.04981985315680504,
+          "baseline_mae": 0.3289457857608795
+        }
+      },
+      "macro_mae": 0.06454721714059512,
+      "preview_mae": 0.09923844784498215
+    },
+    "elapsed_seconds": 97.82491325799998,
+    "lr": 2.5e-05
+  },
+  {
+    "epoch": 18,
+    "loss": 0.01360123697668314,
+    "validation": {
+      "mae": 0.06554881483316422,
+      "rmse": 0.09265537559986115,
+      "p95_error": 0.19028131663799286,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 589,
+          "mae": 0.0699058473110199,
+          "baseline_mae": 0.35966619849205017
+        },
+        "generated_track": {
+          "samples": 593,
+          "mae": 0.07656824588775635,
+          "baseline_mae": 0.39821380376815796
+        },
+        "warehouse": {
+          "samples": 592,
+          "mae": 0.05017583444714546,
+          "baseline_mae": 0.3289457857608795
+        }
+      },
+      "macro_mae": 0.06554997588197391,
+      "preview_mae": 0.09971851855516434
+    },
+    "elapsed_seconds": 103.39331619199999,
+    "lr": 2.5e-05
+  },
+  {
+    "epoch": 19,
+    "loss": 0.012615243904292583,
+    "validation": {
+      "mae": 0.06522703915834427,
+      "rmse": 0.09267333149909973,
+      "p95_error": 0.1913483589887619,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 589,
+          "mae": 0.0700913667678833,
+          "baseline_mae": 0.35966619849205017
+        },
+        "generated_track": {
+          "samples": 593,
+          "mae": 0.076052226126194,
+          "baseline_mae": 0.39821380376815796
+        },
+        "warehouse": {
+          "samples": 592,
+          "mae": 0.049543894827365875,
+          "baseline_mae": 0.3289457857608795
+        }
+      },
+      "macro_mae": 0.06522916257381439,
+      "preview_mae": 0.1004914790391922
+    },
+    "elapsed_seconds": 108.98519428200001,
+    "lr": 2.5e-05
+  },
+  {
+    "epoch": 20,
+    "loss": 0.012585756368935108,
+    "validation": {
+      "mae": 0.06527529656887054,
+      "rmse": 0.09241925179958344,
+      "p95_error": 0.18794597685337067,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 589,
+          "mae": 0.06944267451763153,
+          "baseline_mae": 0.35966619849205017
+        },
+        "generated_track": {
+          "samples": 593,
+          "mae": 0.07639018446207047,
+          "baseline_mae": 0.39821380376815796
+        },
+        "warehouse": {
+          "samples": 592,
+          "mae": 0.049995359033346176,
+          "baseline_mae": 0.3289457857608795
+        }
+      },
+      "macro_mae": 0.06527607267101605,
+      "preview_mae": 0.0997062399983406
+    },
+    "elapsed_seconds": 114.54469193299997,
+    "lr": 2.5e-05
+  },
+  {
+    "epoch": 21,
+    "loss": 0.012272123247385025,
+    "validation": {
+      "mae": 0.06472258269786835,
+      "rmse": 0.09176506102085114,
+      "p95_error": 0.18661552667617798,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 589,
+          "mae": 0.06884514540433884,
+          "baseline_mae": 0.35966619849205017
+        },
+        "generated_track": {
+          "samples": 593,
+          "mae": 0.07532627135515213,
+          "baseline_mae": 0.39821380376815796
+        },
+        "warehouse": {
+          "samples": 592,
+          "mae": 0.04999927431344986,
+          "baseline_mae": 0.3289457857608795
+        }
+      },
+      "macro_mae": 0.06472356369098027,
+      "preview_mae": 0.09984809905290604
+    },
+    "elapsed_seconds": 120.068615991,
+    "lr": 1.25e-05
+  },
+  {
+    "epoch": 22,
+    "loss": 0.011337299831211567,
+    "validation": {
+      "mae": 0.06493742018938065,
+      "rmse": 0.09187524020671844,
+      "p95_error": 0.1899280697107315,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 589,
+          "mae": 0.06946241110563278,
+          "baseline_mae": 0.35966619849205017
+        },
+        "generated_track": {
+          "samples": 593,
+          "mae": 0.07579666376113892,
+          "baseline_mae": 0.39821380376815796
+        },
+        "warehouse": {
+          "samples": 592,
+          "mae": 0.04955776780843735,
+          "baseline_mae": 0.3289457857608795
+        }
+      },
+      "macro_mae": 0.06493894755840302,
+      "preview_mae": 0.09964091330766678
+    },
+    "elapsed_seconds": 125.69909478099999,
+    "lr": 1.25e-05
+  },
+  {
+    "epoch": 23,
+    "loss": 0.011292857117950916,
+    "validation": {
+      "mae": 0.06492508202791214,
+      "rmse": 0.09211459010839462,
+      "p95_error": 0.18810103833675385,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 589,
+          "mae": 0.06922958046197891,
+          "baseline_mae": 0.35966619849205017
+        },
+        "generated_track": {
+          "samples": 593,
+          "mae": 0.07588811963796616,
+          "baseline_mae": 0.39821380376815796
+        },
+        "warehouse": {
+          "samples": 592,
+          "mae": 0.04966083541512489,
+          "baseline_mae": 0.3289457857608795
+        }
+      },
+      "macro_mae": 0.06492617850502332,
+      "preview_mae": 0.09976226091384888
+    },
+    "elapsed_seconds": 131.130717978,
+    "lr": 1.25e-05
+  },
+  {
+    "epoch": 24,
+    "loss": 0.01083373837172985,
+    "validation": {
+      "mae": 0.06479878723621368,
+      "rmse": 0.09192151576280594,
+      "p95_error": 0.18754829466342926,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 589,
+          "mae": 0.06914020329713821,
+          "baseline_mae": 0.35966619849205017
+        },
+        "generated_track": {
+          "samples": 593,
+          "mae": 0.07571788132190704,
+          "baseline_mae": 0.39821380376815796
+        },
+        "warehouse": {
+          "samples": 592,
+          "mae": 0.049541834741830826,
+          "baseline_mae": 0.3289457857608795
+        }
+      },
+      "macro_mae": 0.06479997312029202,
+      "preview_mae": 0.09984136372804642
+    },
+    "elapsed_seconds": 136.65779292499997,
+    "lr": 1.25e-05
+  },
+  {
+    "epoch": 25,
+    "loss": 0.010667691938579082,
+    "validation": {
+      "mae": 0.06491509824991226,
+      "rmse": 0.0918406993150711,
+      "p95_error": 0.18954944610595703,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 589,
+          "mae": 0.06927086412906647,
+          "baseline_mae": 0.35966619849205017
+        },
+        "generated_track": {
+          "samples": 593,
+          "mae": 0.07588005065917969,
+          "baseline_mae": 0.39821380376815796
+        },
+        "warehouse": {
+          "samples": 592,
+          "mae": 0.049597933888435364,
+          "baseline_mae": 0.3289457857608795
+        }
+      },
+      "macro_mae": 0.06491628289222717,
+      "preview_mae": 0.09983796626329422
+    },
+    "elapsed_seconds": 141.99750918799998,
+    "lr": 6.25e-06
+  },
+  {
+    "epoch": 26,
+    "loss": 0.010275037959218025,
+    "validation": {
+      "mae": 0.06479255855083466,
+      "rmse": 0.0919240415096283,
+      "p95_error": 0.18955054879188538,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 589,
+          "mae": 0.06900084018707275,
+          "baseline_mae": 0.35966619849205017
+        },
+        "generated_track": {
+          "samples": 593,
+          "mae": 0.07574602961540222,
+          "baseline_mae": 0.39821380376815796
+        },
+        "warehouse": {
+          "samples": 592,
+          "mae": 0.04963361844420433,
+          "baseline_mae": 0.3289457857608795
+        }
+      },
+      "macro_mae": 0.06479349608222644,
+      "preview_mae": 0.099820576608181
+    },
+    "elapsed_seconds": 147.60949045899997,
+    "lr": 6.25e-06
+  },
+  {
+    "epoch": 27,
+    "loss": 0.010386471636593342,
+    "validation": {
+      "mae": 0.06490231305360794,
+      "rmse": 0.09207340329885483,
+      "p95_error": 0.19143955409526825,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 589,
+          "mae": 0.06929582357406616,
+          "baseline_mae": 0.35966619849205017
+        },
+        "generated_track": {
+          "samples": 593,
+          "mae": 0.07589215040206909,
+          "baseline_mae": 0.39821380376815796
+        },
+        "warehouse": {
+          "samples": 592,
+          "mae": 0.04952266439795494,
+          "baseline_mae": 0.3289457857608795
+        }
+      },
+      "macro_mae": 0.06490354612469673,
+      "preview_mae": 0.09975162893533707
+    },
+    "elapsed_seconds": 153.109676848,
+    "lr": 6.25e-06
+  },
+  {
+    "epoch": 28,
+    "loss": 0.00984810572117567,
+    "validation": {
+      "mae": 0.06500197947025299,
+      "rmse": 0.0921325832605362,
+      "p95_error": 0.19049502909183502,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 589,
+          "mae": 0.06917203217744827,
+          "baseline_mae": 0.35966619849205017
+        },
+        "generated_track": {
+          "samples": 593,
+          "mae": 0.07619365304708481,
+          "baseline_mae": 0.39821380376815796
+        },
+        "warehouse": {
+          "samples": 592,
+          "mae": 0.04964248463511467,
+          "baseline_mae": 0.3289457857608795
+        }
+      },
+      "macro_mae": 0.06500272328654925,
+      "preview_mae": 0.09995121508836746
+    },
+    "elapsed_seconds": 158.824493625,
+    "lr": 6.25e-06
+  },
+  {
+    "epoch": 29,
+    "loss": 0.00989963486790657,
+    "validation": {
+      "mae": 0.0652686282992363,
+      "rmse": 0.09254419058561325,
+      "p95_error": 0.19149884581565857,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 589,
+          "mae": 0.0696742981672287,
+          "baseline_mae": 0.35966619849205017
+        },
+        "generated_track": {
+          "samples": 593,
+          "mae": 0.07655587047338486,
+          "baseline_mae": 0.39821380376815796
+        },
+        "warehouse": {
+          "samples": 592,
+          "mae": 0.04957897961139679,
+          "baseline_mae": 0.3289457857608795
+        }
+      },
+      "macro_mae": 0.06526971608400345,
+      "preview_mae": 0.10000661760568619
+    },
+    "elapsed_seconds": 164.47200908899998,
+    "lr": 3.125e-06
+  }
+]

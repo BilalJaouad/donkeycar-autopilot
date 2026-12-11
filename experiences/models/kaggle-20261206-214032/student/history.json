@@ -1,0 +1,2687 @@
+[
+  {
+    "epoch": 1,
+    "loss": 0.019547631964087486,
+    "validation": {
+      "mae": 0.03637588024139404,
+      "rmse": 0.056761544197797775,
+      "p95_error": 0.10353637486696243,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 1764,
+          "mae": 0.04202403873205185,
+          "baseline_mae": 0.3688472509384155
+        },
+        "generated_road": {
+          "samples": 1759,
+          "mae": 0.042344942688941956,
+          "baseline_mae": 0.13658207654953003
+        },
+        "generated_track": {
+          "samples": 1739,
+          "mae": 0.05366968736052513,
+          "baseline_mae": 0.2998013496398926
+        },
+        "mini_monaco": {
+          "samples": 748,
+          "mae": 0.02868715114891529,
+          "baseline_mae": 0.22448387742042542
+        },
+        "mountain_track": {
+          "samples": 1756,
+          "mae": 0.022388655692338943,
+          "baseline_mae": 0.1940164417028427
+        },
+        "roboracingleague_1": {
+          "samples": 457,
+          "mae": 0.03499894216656685,
+          "baseline_mae": 0.47514608502388
+        },
+        "sparkfun_avc": {
+          "samples": 1182,
+          "mae": 0.02600179985165596,
+          "baseline_mae": 0.09387876093387604
+        },
+        "warehouse": {
+          "samples": 1759,
+          "mae": 0.03220720961689949,
+          "baseline_mae": 0.21534892916679382
+        }
+      },
+      "macro_mae": 0.035290303407236934,
+      "preview_mae": 0.04936989024281502,
+      "per_session": {
+        "circuit_launch-0001": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.04111748933792114
+        },
+        "circuit_launch-0009": {
+          "scene": "circuit_launch",
+          "samples": 590,
+          "mae": 0.04431984946131706
+        },
+        "circuit_launch-0017": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.04062303528189659
+        },
+        "generated_road-0001": {
+          "scene": "generated_road",
+          "samples": 582,
+          "mae": 0.04369962960481644
+        },
+        "generated_road-0009": {
+          "scene": "generated_road",
+          "samples": 588,
+          "mae": 0.047986019402742386
+        },
+        "generated_road-0017": {
+          "scene": "generated_road",
+          "samples": 589,
+          "mae": 0.035374850034713745
+        },
+        "generated_track-0001": {
+          "scene": "generated_track",
+          "samples": 572,
+          "mae": 0.039570435881614685
+        },
+        "generated_track-0009": {
+          "scene": "generated_track",
+          "samples": 588,
+          "mae": 0.05801365524530411
+        },
+        "generated_track-0017": {
+          "scene": "generated_track",
+          "samples": 579,
+          "mae": 0.06318700313568115
+        },
+        "mini_monaco-0001": {
+          "scene": "mini_monaco",
+          "samples": 219,
+          "mae": 0.028330830857157707
+        },
+        "mini_monaco-0009": {
+          "scene": "mini_monaco",
+          "samples": 244,
+          "mae": 0.0278841070830822
+        },
+        "mini_monaco-0017": {
+          "scene": "mini_monaco",
+          "samples": 285,
+          "mae": 0.02964847721159458
+        },
+        "mountain_track-0001": {
+          "scene": "mountain_track",
+          "samples": 589,
+          "mae": 0.021960698068141937
+        },
+        "mountain_track-0009": {
+          "scene": "mountain_track",
+          "samples": 587,
+          "mae": 0.022384192794561386
+        },
+        "mountain_track-0017": {
+          "scene": "mountain_track",
+          "samples": 580,
+          "mae": 0.022827768698334694
+        },
+        "roboracingleague_1-0001": {
+          "scene": "roboracingleague_1",
+          "samples": 151,
+          "mae": 0.04500553756952286
+        },
+        "roboracingleague_1-0009": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.029789183288812637
+        },
+        "roboracingleague_1-0017": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.030332917347550392
+        },
+        "sparkfun_avc-0001": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.027150258421897888
+        },
+        "sparkfun_avc-0009": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.025690685957670212
+        },
+        "sparkfun_avc-0017": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.02516445331275463
+        },
+        "warehouse-0001": {
+          "scene": "warehouse",
+          "samples": 582,
+          "mae": 0.02979411371052265
+        },
+        "warehouse-0009": {
+          "scene": "warehouse",
+          "samples": 589,
+          "mae": 0.03572258725762367
+        },
+        "warehouse-0017": {
+          "scene": "warehouse",
+          "samples": 588,
+          "mae": 0.03107433021068573
+        }
+      },
+      "session_mae_mean": 0.03527717121566335,
+      "session_mae_std": 0.010765957080516973
+    },
+    "elapsed_seconds": 8.677927559999944,
+    "lr": 5e-05
+  },
+  {
+    "epoch": 2,
+    "loss": 0.019156264141201973,
+    "validation": {
+      "mae": 0.03812272846698761,
+      "rmse": 0.05865446850657463,
+      "p95_error": 0.10746170580387115,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 1764,
+          "mae": 0.04247187077999115,
+          "baseline_mae": 0.3688472509384155
+        },
+        "generated_road": {
+          "samples": 1759,
+          "mae": 0.03923744335770607,
+          "baseline_mae": 0.13658207654953003
+        },
+        "generated_track": {
+          "samples": 1739,
+          "mae": 0.05443088337779045,
+          "baseline_mae": 0.2998013496398926
+        },
+        "mini_monaco": {
+          "samples": 748,
+          "mae": 0.02789234183728695,
+          "baseline_mae": 0.22448387742042542
+        },
+        "mountain_track": {
+          "samples": 1756,
+          "mae": 0.02527909353375435,
+          "baseline_mae": 0.1940164417028427
+        },
+        "roboracingleague_1": {
+          "samples": 457,
+          "mae": 0.036004140973091125,
+          "baseline_mae": 0.47514608502388
+        },
+        "sparkfun_avc": {
+          "samples": 1182,
+          "mae": 0.02882659249007702,
+          "baseline_mae": 0.09387876093387604
+        },
+        "warehouse": {
+          "samples": 1759,
+          "mae": 0.04049307107925415,
+          "baseline_mae": 0.21534892916679382
+        }
+      },
+      "macro_mae": 0.03682942967861891,
+      "preview_mae": 0.050986647605895996,
+      "per_session": {
+        "circuit_launch-0001": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.04112357646226883
+        },
+        "circuit_launch-0009": {
+          "scene": "circuit_launch",
+          "samples": 590,
+          "mae": 0.043917324393987656
+        },
+        "circuit_launch-0017": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.042367320507764816
+        },
+        "generated_road-0001": {
+          "scene": "generated_road",
+          "samples": 582,
+          "mae": 0.0388190858066082
+        },
+        "generated_road-0009": {
+          "scene": "generated_road",
+          "samples": 588,
+          "mae": 0.04517824947834015
+        },
+        "generated_road-0017": {
+          "scene": "generated_road",
+          "samples": 589,
+          "mae": 0.03372011333703995
+        },
+        "generated_track-0001": {
+          "scene": "generated_track",
+          "samples": 572,
+          "mae": 0.04041890799999237
+        },
+        "generated_track-0009": {
+          "scene": "generated_track",
+          "samples": 588,
+          "mae": 0.058548636734485626
+        },
+        "generated_track-0017": {
+          "scene": "generated_track",
+          "samples": 579,
+          "mae": 0.06409169733524323
+        },
+        "mini_monaco-0001": {
+          "scene": "mini_monaco",
+          "samples": 219,
+          "mae": 0.02700529433786869
+        },
+        "mini_monaco-0009": {
+          "scene": "mini_monaco",
+          "samples": 244,
+          "mae": 0.027389243245124817
+        },
+        "mini_monaco-0017": {
+          "scene": "mini_monaco",
+          "samples": 285,
+          "mae": 0.029004696756601334
+        },
+        "mountain_track-0001": {
+          "scene": "mountain_track",
+          "samples": 589,
+          "mae": 0.025003964081406593
+        },
+        "mountain_track-0009": {
+          "scene": "mountain_track",
+          "samples": 587,
+          "mae": 0.0252805445343256
+        },
+        "mountain_track-0017": {
+          "scene": "mountain_track",
+          "samples": 580,
+          "mae": 0.02555702067911625
+        },
+        "roboracingleague_1-0001": {
+          "scene": "roboracingleague_1",
+          "samples": 151,
+          "mae": 0.045328039675951004
+        },
+        "roboracingleague_1-0009": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.0312587209045887
+        },
+        "roboracingleague_1-0017": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.03154754638671875
+        },
+        "sparkfun_avc-0001": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.02996857464313507
+        },
+        "sparkfun_avc-0009": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.02857525832951069
+        },
+        "sparkfun_avc-0017": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.027935951948165894
+        },
+        "warehouse-0001": {
+          "scene": "warehouse",
+          "samples": 582,
+          "mae": 0.038467854261398315
+        },
+        "warehouse-0009": {
+          "scene": "warehouse",
+          "samples": 589,
+          "mae": 0.04323803260922432
+        },
+        "warehouse-0017": {
+          "scene": "warehouse",
+          "samples": 588,
+          "mae": 0.03974798321723938
+        }
+      },
+      "session_mae_mean": 0.036812234902754426,
+      "session_mae_std": 0.010073433416780506
+    },
+    "elapsed_seconds": 16.112857406999865,
+    "lr": 5e-05
+  },
+  {
+    "epoch": 3,
+    "loss": 0.019595639780163765,
+    "validation": {
+      "mae": 0.03997833654284477,
+      "rmse": 0.06078684329986572,
+      "p95_error": 0.11309444904327393,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 1764,
+          "mae": 0.044146694242954254,
+          "baseline_mae": 0.3688472509384155
+        },
+        "generated_road": {
+          "samples": 1759,
+          "mae": 0.044529180973768234,
+          "baseline_mae": 0.13658207654953003
+        },
+        "generated_track": {
+          "samples": 1739,
+          "mae": 0.0570598728954792,
+          "baseline_mae": 0.2998013496398926
+        },
+        "mini_monaco": {
+          "samples": 748,
+          "mae": 0.029471928253769875,
+          "baseline_mae": 0.22448387742042542
+        },
+        "mountain_track": {
+          "samples": 1756,
+          "mae": 0.026318995282053947,
+          "baseline_mae": 0.1940164417028427
+        },
+        "roboracingleague_1": {
+          "samples": 457,
+          "mae": 0.0357503779232502,
+          "baseline_mae": 0.47514608502388
+        },
+        "sparkfun_avc": {
+          "samples": 1182,
+          "mae": 0.02671714499592781,
+          "baseline_mae": 0.09387876093387604
+        },
+        "warehouse": {
+          "samples": 1759,
+          "mae": 0.04247337207198143,
+          "baseline_mae": 0.21534892916679382
+        }
+      },
+      "macro_mae": 0.03830844582989812,
+      "preview_mae": 0.053284794092178345,
+      "per_session": {
+        "circuit_launch-0001": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.04224547743797302
+        },
+        "circuit_launch-0009": {
+          "scene": "circuit_launch",
+          "samples": 590,
+          "mae": 0.04627644643187523
+        },
+        "circuit_launch-0017": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.043907281011343
+        },
+        "generated_road-0001": {
+          "scene": "generated_road",
+          "samples": 582,
+          "mae": 0.04649367928504944
+        },
+        "generated_road-0009": {
+          "scene": "generated_road",
+          "samples": 588,
+          "mae": 0.0500483401119709
+        },
+        "generated_road-0017": {
+          "scene": "generated_road",
+          "samples": 589,
+          "mae": 0.03707823529839516
+        },
+        "generated_track-0001": {
+          "scene": "generated_track",
+          "samples": 572,
+          "mae": 0.04196298494935036
+        },
+        "generated_track-0009": {
+          "scene": "generated_track",
+          "samples": 588,
+          "mae": 0.05960536003112793
+        },
+        "generated_track-0017": {
+          "scene": "generated_track",
+          "samples": 579,
+          "mae": 0.06938918679952621
+        },
+        "mini_monaco-0001": {
+          "scene": "mini_monaco",
+          "samples": 219,
+          "mae": 0.02970937453210354
+        },
+        "mini_monaco-0009": {
+          "scene": "mini_monaco",
+          "samples": 244,
+          "mae": 0.0292854942381382
+        },
+        "mini_monaco-0017": {
+          "scene": "mini_monaco",
+          "samples": 285,
+          "mae": 0.029449081048369408
+        },
+        "mountain_track-0001": {
+          "scene": "mountain_track",
+          "samples": 589,
+          "mae": 0.02568960003554821
+        },
+        "mountain_track-0009": {
+          "scene": "mountain_track",
+          "samples": 587,
+          "mae": 0.026288608089089394
+        },
+        "mountain_track-0017": {
+          "scene": "mountain_track",
+          "samples": 580,
+          "mae": 0.026988917961716652
+        },
+        "roboracingleague_1-0001": {
+          "scene": "roboracingleague_1",
+          "samples": 151,
+          "mae": 0.04546462371945381
+        },
+        "roboracingleague_1-0009": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.031001906841993332
+        },
+        "roboracingleague_1-0017": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.030911579728126526
+        },
+        "sparkfun_avc-0001": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.02800779603421688
+        },
+        "sparkfun_avc-0009": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.026201747357845306
+        },
+        "sparkfun_avc-0017": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.025941895321011543
+        },
+        "warehouse-0001": {
+          "scene": "warehouse",
+          "samples": 582,
+          "mae": 0.04056733101606369
+        },
+        "warehouse-0009": {
+          "scene": "warehouse",
+          "samples": 589,
+          "mae": 0.04482828080654144
+        },
+        "warehouse-0017": {
+          "scene": "warehouse",
+          "samples": 588,
+          "mae": 0.042001038789749146
+        }
+      },
+      "session_mae_mean": 0.03830601111985743,
+      "session_mae_std": 0.01125731614768698
+    },
+    "elapsed_seconds": 23.81028033299981,
+    "lr": 5e-05
+  },
+  {
+    "epoch": 4,
+    "loss": 0.01923910714685917,
+    "validation": {
+      "mae": 0.03737303614616394,
+      "rmse": 0.058148376643657684,
+      "p95_error": 0.10690266638994217,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 1764,
+          "mae": 0.042721375823020935,
+          "baseline_mae": 0.3688472509384155
+        },
+        "generated_road": {
+          "samples": 1759,
+          "mae": 0.04358218237757683,
+          "baseline_mae": 0.13658207654953003
+        },
+        "generated_track": {
+          "samples": 1739,
+          "mae": 0.055642206221818924,
+          "baseline_mae": 0.2998013496398926
+        },
+        "mini_monaco": {
+          "samples": 748,
+          "mae": 0.030060961842536926,
+          "baseline_mae": 0.22448387742042542
+        },
+        "mountain_track": {
+          "samples": 1756,
+          "mae": 0.02609088271856308,
+          "baseline_mae": 0.1940164417028427
+        },
+        "roboracingleague_1": {
+          "samples": 457,
+          "mae": 0.033827878534793854,
+          "baseline_mae": 0.47514608502388
+        },
+        "sparkfun_avc": {
+          "samples": 1182,
+          "mae": 0.026191875338554382,
+          "baseline_mae": 0.09387876093387604
+        },
+        "warehouse": {
+          "samples": 1759,
+          "mae": 0.030545705929398537,
+          "baseline_mae": 0.21534892916679382
+        }
+      },
+      "macro_mae": 0.03608288359828293,
+      "preview_mae": 0.0505877323448658,
+      "per_session": {
+        "circuit_launch-0001": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.04113735258579254
+        },
+        "circuit_launch-0009": {
+          "scene": "circuit_launch",
+          "samples": 590,
+          "mae": 0.04490138590335846
+        },
+        "circuit_launch-0017": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.042114246636629105
+        },
+        "generated_road-0001": {
+          "scene": "generated_road",
+          "samples": 582,
+          "mae": 0.04543222486972809
+        },
+        "generated_road-0009": {
+          "scene": "generated_road",
+          "samples": 588,
+          "mae": 0.04923126474022865
+        },
+        "generated_road-0017": {
+          "scene": "generated_road",
+          "samples": 589,
+          "mae": 0.03611462563276291
+        },
+        "generated_track-0001": {
+          "scene": "generated_track",
+          "samples": 572,
+          "mae": 0.04036175087094307
+        },
+        "generated_track-0009": {
+          "scene": "generated_track",
+          "samples": 588,
+          "mae": 0.05773729085922241
+        },
+        "generated_track-0017": {
+          "scene": "generated_track",
+          "samples": 579,
+          "mae": 0.06861025840044022
+        },
+        "mini_monaco-0001": {
+          "scene": "mini_monaco",
+          "samples": 219,
+          "mae": 0.030629659071564674
+        },
+        "mini_monaco-0009": {
+          "scene": "mini_monaco",
+          "samples": 244,
+          "mae": 0.029542339965701103
+        },
+        "mini_monaco-0017": {
+          "scene": "mini_monaco",
+          "samples": 285,
+          "mae": 0.03006797842681408
+        },
+        "mountain_track-0001": {
+          "scene": "mountain_track",
+          "samples": 589,
+          "mae": 0.025579378008842468
+        },
+        "mountain_track-0009": {
+          "scene": "mountain_track",
+          "samples": 587,
+          "mae": 0.025997396558523178
+        },
+        "mountain_track-0017": {
+          "scene": "mountain_track",
+          "samples": 580,
+          "mae": 0.02670494094491005
+        },
+        "roboracingleague_1-0001": {
+          "scene": "roboracingleague_1",
+          "samples": 151,
+          "mae": 0.044135503470897675
+        },
+        "roboracingleague_1-0009": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.029324587434530258
+        },
+        "roboracingleague_1-0017": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.028158288449048996
+        },
+        "sparkfun_avc-0001": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.02774154767394066
+        },
+        "sparkfun_avc-0009": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.025687457993626595
+        },
+        "sparkfun_avc-0017": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.025146622210741043
+        },
+        "warehouse-0001": {
+          "scene": "warehouse",
+          "samples": 582,
+          "mae": 0.02827790193259716
+        },
+        "warehouse-0009": {
+          "scene": "warehouse",
+          "samples": 589,
+          "mae": 0.03372332453727722
+        },
+        "warehouse-0017": {
+          "scene": "warehouse",
+          "samples": 588,
+          "mae": 0.02960735186934471
+        }
+      },
+      "session_mae_mean": 0.03608186162697772,
+      "session_mae_std": 0.011054593660873208
+    },
+    "elapsed_seconds": 30.907714967999937,
+    "lr": 5e-05
+  },
+  {
+    "epoch": 5,
+    "loss": 0.0194550771266222,
+    "validation": {
+      "mae": 0.03837595134973526,
+      "rmse": 0.05900644138455391,
+      "p95_error": 0.11117370426654816,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 1764,
+          "mae": 0.04340032860636711,
+          "baseline_mae": 0.3688472509384155
+        },
+        "generated_road": {
+          "samples": 1759,
+          "mae": 0.045725926756858826,
+          "baseline_mae": 0.13658207654953003
+        },
+        "generated_track": {
+          "samples": 1739,
+          "mae": 0.055531471967697144,
+          "baseline_mae": 0.2998013496398926
+        },
+        "mini_monaco": {
+          "samples": 748,
+          "mae": 0.028110351413488388,
+          "baseline_mae": 0.22448387742042542
+        },
+        "mountain_track": {
+          "samples": 1756,
+          "mae": 0.026870565488934517,
+          "baseline_mae": 0.1940164417028427
+        },
+        "roboracingleague_1": {
+          "samples": 457,
+          "mae": 0.034419428557157516,
+          "baseline_mae": 0.47514608502388
+        },
+        "sparkfun_avc": {
+          "samples": 1182,
+          "mae": 0.0284902174025774,
+          "baseline_mae": 0.09387876093387604
+        },
+        "warehouse": {
+          "samples": 1759,
+          "mae": 0.03254886716604233,
+          "baseline_mae": 0.21534892916679382
+        }
+      },
+      "macro_mae": 0.036887144669890404,
+      "preview_mae": 0.050983697175979614,
+      "per_session": {
+        "circuit_launch-0001": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.04245327413082123
+        },
+        "circuit_launch-0009": {
+          "scene": "circuit_launch",
+          "samples": 590,
+          "mae": 0.0456160232424736
+        },
+        "circuit_launch-0017": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.04212035983800888
+        },
+        "generated_road-0001": {
+          "scene": "generated_road",
+          "samples": 582,
+          "mae": 0.047405775636434555
+        },
+        "generated_road-0009": {
+          "scene": "generated_road",
+          "samples": 588,
+          "mae": 0.05121320113539696
+        },
+        "generated_road-0017": {
+          "scene": "generated_road",
+          "samples": 589,
+          "mae": 0.03858809545636177
+        },
+        "generated_track-0001": {
+          "scene": "generated_track",
+          "samples": 572,
+          "mae": 0.041261497884988785
+        },
+        "generated_track-0009": {
+          "scene": "generated_track",
+          "samples": 588,
+          "mae": 0.057881250977516174
+        },
+        "generated_track-0017": {
+          "scene": "generated_track",
+          "samples": 579,
+          "mae": 0.06724262237548828
+        },
+        "mini_monaco-0001": {
+          "scene": "mini_monaco",
+          "samples": 219,
+          "mae": 0.02667081728577614
+        },
+        "mini_monaco-0009": {
+          "scene": "mini_monaco",
+          "samples": 244,
+          "mae": 0.027611926198005676
+        },
+        "mini_monaco-0017": {
+          "scene": "mini_monaco",
+          "samples": 285,
+          "mae": 0.029643235728144646
+        },
+        "mountain_track-0001": {
+          "scene": "mountain_track",
+          "samples": 589,
+          "mae": 0.026331709697842598
+        },
+        "mountain_track-0009": {
+          "scene": "mountain_track",
+          "samples": 587,
+          "mae": 0.02682037279009819
+        },
+        "mountain_track-0017": {
+          "scene": "mountain_track",
+          "samples": 580,
+          "mae": 0.02746858075261116
+        },
+        "roboracingleague_1-0001": {
+          "scene": "roboracingleague_1",
+          "samples": 151,
+          "mae": 0.04482907056808472
+        },
+        "roboracingleague_1-0009": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.028846500441432
+        },
+        "roboracingleague_1-0017": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.029718782752752304
+        },
+        "sparkfun_avc-0001": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.02994372695684433
+        },
+        "sparkfun_avc-0009": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.02816750667989254
+        },
+        "sparkfun_avc-0017": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.02735942043364048
+        },
+        "warehouse-0001": {
+          "scene": "warehouse",
+          "samples": 582,
+          "mae": 0.03006257303059101
+        },
+        "warehouse-0009": {
+          "scene": "warehouse",
+          "samples": 589,
+          "mae": 0.03624413162469864
+        },
+        "warehouse-0017": {
+          "scene": "warehouse",
+          "samples": 588,
+          "mae": 0.03130824491381645
+        }
+      },
+      "session_mae_mean": 0.03686702918882171,
+      "session_mae_std": 0.010899643430127486
+    },
+    "elapsed_seconds": 38.52237675799984,
+    "lr": 5e-05
+  },
+  {
+    "epoch": 6,
+    "loss": 0.020193777978420258,
+    "validation": {
+      "mae": 0.037420205771923065,
+      "rmse": 0.05789937824010849,
+      "p95_error": 0.10853485763072968,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 1764,
+          "mae": 0.046574804931879044,
+          "baseline_mae": 0.3688472509384155
+        },
+        "generated_road": {
+          "samples": 1759,
+          "mae": 0.03987419977784157,
+          "baseline_mae": 0.13658207654953003
+        },
+        "generated_track": {
+          "samples": 1739,
+          "mae": 0.054430413991212845,
+          "baseline_mae": 0.2998013496398926
+        },
+        "mini_monaco": {
+          "samples": 748,
+          "mae": 0.028390774503350258,
+          "baseline_mae": 0.22448387742042542
+        },
+        "mountain_track": {
+          "samples": 1756,
+          "mae": 0.02661111019551754,
+          "baseline_mae": 0.1940164417028427
+        },
+        "roboracingleague_1": {
+          "samples": 457,
+          "mae": 0.032821472734212875,
+          "baseline_mae": 0.47514608502388
+        },
+        "sparkfun_avc": {
+          "samples": 1182,
+          "mae": 0.028515566140413284,
+          "baseline_mae": 0.09387876093387604
+        },
+        "warehouse": {
+          "samples": 1759,
+          "mae": 0.03077761083841324,
+          "baseline_mae": 0.21534892916679382
+        }
+      },
+      "macro_mae": 0.03599949413910508,
+      "preview_mae": 0.05034305527806282,
+      "per_session": {
+        "circuit_launch-0001": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.046510569751262665
+        },
+        "circuit_launch-0009": {
+          "scene": "circuit_launch",
+          "samples": 590,
+          "mae": 0.049188148230314255
+        },
+        "circuit_launch-0017": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.044012341648340225
+        },
+        "generated_road-0001": {
+          "scene": "generated_road",
+          "samples": 582,
+          "mae": 0.039874184876680374
+        },
+        "generated_road-0009": {
+          "scene": "generated_road",
+          "samples": 588,
+          "mae": 0.04548422619700432
+        },
+        "generated_road-0017": {
+          "scene": "generated_road",
+          "samples": 589,
+          "mae": 0.034273721277713776
+        },
+        "generated_track-0001": {
+          "scene": "generated_track",
+          "samples": 572,
+          "mae": 0.041984524577856064
+        },
+        "generated_track-0009": {
+          "scene": "generated_track",
+          "samples": 588,
+          "mae": 0.05754481256008148
+        },
+        "generated_track-0017": {
+          "scene": "generated_track",
+          "samples": 579,
+          "mae": 0.0635630190372467
+        },
+        "mini_monaco-0001": {
+          "scene": "mini_monaco",
+          "samples": 219,
+          "mae": 0.025075411424040794
+        },
+        "mini_monaco-0009": {
+          "scene": "mini_monaco",
+          "samples": 244,
+          "mae": 0.027532018721103668
+        },
+        "mini_monaco-0017": {
+          "scene": "mini_monaco",
+          "samples": 285,
+          "mae": 0.03167358413338661
+        },
+        "mountain_track-0001": {
+          "scene": "mountain_track",
+          "samples": 589,
+          "mae": 0.026030195876955986
+        },
+        "mountain_track-0009": {
+          "scene": "mountain_track",
+          "samples": 587,
+          "mae": 0.026773082092404366
+        },
+        "mountain_track-0017": {
+          "scene": "mountain_track",
+          "samples": 580,
+          "mae": 0.027037113904953003
+        },
+        "roboracingleague_1-0001": {
+          "scene": "roboracingleague_1",
+          "samples": 151,
+          "mae": 0.04242706298828125
+        },
+        "roboracingleague_1-0009": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.02845587208867073
+        },
+        "roboracingleague_1-0017": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.027707038447260857
+        },
+        "sparkfun_avc-0001": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.02988044172525406
+        },
+        "sparkfun_avc-0009": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.028097117319703102
+        },
+        "sparkfun_avc-0017": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.02756914682686329
+        },
+        "warehouse-0001": {
+          "scene": "warehouse",
+          "samples": 582,
+          "mae": 0.028194665908813477
+        },
+        "warehouse-0009": {
+          "scene": "warehouse",
+          "samples": 589,
+          "mae": 0.03484492748975754
+        },
+        "warehouse-0017": {
+          "scene": "warehouse",
+          "samples": 588,
+          "mae": 0.02925996109843254
+        }
+      },
+      "session_mae_mean": 0.035958049508432545,
+      "session_mae_std": 0.01048115226194746
+    },
+    "elapsed_seconds": 45.85387381999999,
+    "lr": 5e-05
+  },
+  {
+    "epoch": 7,
+    "loss": 0.019827717915177345,
+    "validation": {
+      "mae": 0.03793525695800781,
+      "rmse": 0.05879278481006622,
+      "p95_error": 0.10940628498792648,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 1764,
+          "mae": 0.044573768973350525,
+          "baseline_mae": 0.3688472509384155
+        },
+        "generated_road": {
+          "samples": 1759,
+          "mae": 0.04048183560371399,
+          "baseline_mae": 0.13658207654953003
+        },
+        "generated_track": {
+          "samples": 1739,
+          "mae": 0.055073630064725876,
+          "baseline_mae": 0.2998013496398926
+        },
+        "mini_monaco": {
+          "samples": 748,
+          "mae": 0.027307452633976936,
+          "baseline_mae": 0.22448387742042542
+        },
+        "mountain_track": {
+          "samples": 1756,
+          "mae": 0.027889108285307884,
+          "baseline_mae": 0.1940164417028427
+        },
+        "roboracingleague_1": {
+          "samples": 457,
+          "mae": 0.03344160318374634,
+          "baseline_mae": 0.47514608502388
+        },
+        "sparkfun_avc": {
+          "samples": 1182,
+          "mae": 0.028964528813958168,
+          "baseline_mae": 0.09387876093387604
+        },
+        "warehouse": {
+          "samples": 1759,
+          "mae": 0.03353176638484001,
+          "baseline_mae": 0.21534892916679382
+        }
+      },
+      "macro_mae": 0.036407961742952466,
+      "preview_mae": 0.05187935754656792,
+      "per_session": {
+        "circuit_launch-0001": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.04322166368365288
+        },
+        "circuit_launch-0009": {
+          "scene": "circuit_launch",
+          "samples": 590,
+          "mae": 0.0476175993680954
+        },
+        "circuit_launch-0017": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.042866479605436325
+        },
+        "generated_road-0001": {
+          "scene": "generated_road",
+          "samples": 582,
+          "mae": 0.04198573902249336
+        },
+        "generated_road-0009": {
+          "scene": "generated_road",
+          "samples": 588,
+          "mae": 0.04605748876929283
+        },
+        "generated_road-0017": {
+          "scene": "generated_road",
+          "samples": 589,
+          "mae": 0.03342960774898529
+        },
+        "generated_track-0001": {
+          "scene": "generated_track",
+          "samples": 572,
+          "mae": 0.042285360395908356
+        },
+        "generated_track-0009": {
+          "scene": "generated_track",
+          "samples": 588,
+          "mae": 0.05694594234228134
+        },
+        "generated_track-0017": {
+          "scene": "generated_track",
+          "samples": 579,
+          "mae": 0.06580588966608047
+        },
+        "mini_monaco-0001": {
+          "scene": "mini_monaco",
+          "samples": 219,
+          "mae": 0.02578328177332878
+        },
+        "mini_monaco-0009": {
+          "scene": "mini_monaco",
+          "samples": 244,
+          "mae": 0.02540663070976734
+        },
+        "mini_monaco-0017": {
+          "scene": "mini_monaco",
+          "samples": 285,
+          "mae": 0.03010602854192257
+        },
+        "mountain_track-0001": {
+          "scene": "mountain_track",
+          "samples": 589,
+          "mae": 0.02743205800652504
+        },
+        "mountain_track-0009": {
+          "scene": "mountain_track",
+          "samples": 587,
+          "mae": 0.027748025953769684
+        },
+        "mountain_track-0017": {
+          "scene": "mountain_track",
+          "samples": 580,
+          "mae": 0.02849603444337845
+        },
+        "roboracingleague_1-0001": {
+          "scene": "roboracingleague_1",
+          "samples": 151,
+          "mae": 0.044418517500162125
+        },
+        "roboracingleague_1-0009": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.028440508991479874
+        },
+        "roboracingleague_1-0017": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.02760927379131317
+        },
+        "sparkfun_avc-0001": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.03047461435198784
+        },
+        "sparkfun_avc-0009": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.028606614097952843
+        },
+        "sparkfun_avc-0017": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.027812352403998375
+        },
+        "warehouse-0001": {
+          "scene": "warehouse",
+          "samples": 582,
+          "mae": 0.031018266454339027
+        },
+        "warehouse-0009": {
+          "scene": "warehouse",
+          "samples": 589,
+          "mae": 0.03693453222513199
+        },
+        "warehouse-0017": {
+          "scene": "warehouse",
+          "samples": 588,
+          "mae": 0.032611068338155746
+        }
+      },
+      "session_mae_mean": 0.036379732424393296,
+      "session_mae_std": 0.01036421783861527
+    },
+    "elapsed_seconds": 53.62552278499993,
+    "lr": 5e-05
+  },
+  {
+    "epoch": 8,
+    "loss": 0.020429963245987892,
+    "validation": {
+      "mae": 0.03956441953778267,
+      "rmse": 0.06001046672463417,
+      "p95_error": 0.11267107725143433,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 1764,
+          "mae": 0.046093910932540894,
+          "baseline_mae": 0.3688472509384155
+        },
+        "generated_road": {
+          "samples": 1759,
+          "mae": 0.04412759095430374,
+          "baseline_mae": 0.13658207654953003
+        },
+        "generated_track": {
+          "samples": 1739,
+          "mae": 0.05637415871024132,
+          "baseline_mae": 0.2998013496398926
+        },
+        "mini_monaco": {
+          "samples": 748,
+          "mae": 0.027038345113396645,
+          "baseline_mae": 0.22448387742042542
+        },
+        "mountain_track": {
+          "samples": 1756,
+          "mae": 0.029623979702591896,
+          "baseline_mae": 0.1940164417028427
+        },
+        "roboracingleague_1": {
+          "samples": 457,
+          "mae": 0.03278740122914314,
+          "baseline_mae": 0.47514608502388
+        },
+        "sparkfun_avc": {
+          "samples": 1182,
+          "mae": 0.02942006103694439,
+          "baseline_mae": 0.09387876093387604
+        },
+        "warehouse": {
+          "samples": 1759,
+          "mae": 0.03566213324666023,
+          "baseline_mae": 0.21534892916679382
+        }
+      },
+      "macro_mae": 0.03764094761572778,
+      "preview_mae": 0.052358053624629974,
+      "per_session": {
+        "circuit_launch-0001": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.046488355845212936
+        },
+        "circuit_launch-0009": {
+          "scene": "circuit_launch",
+          "samples": 590,
+          "mae": 0.04848850145936012
+        },
+        "circuit_launch-0017": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.04329264163970947
+        },
+        "generated_road-0001": {
+          "scene": "generated_road",
+          "samples": 582,
+          "mae": 0.045301783829927444
+        },
+        "generated_road-0009": {
+          "scene": "generated_road",
+          "samples": 588,
+          "mae": 0.04989064857363701
+        },
+        "generated_road-0017": {
+          "scene": "generated_road",
+          "samples": 589,
+          "mae": 0.03721407800912857
+        },
+        "generated_track-0001": {
+          "scene": "generated_track",
+          "samples": 572,
+          "mae": 0.04161299765110016
+        },
+        "generated_track-0009": {
+          "scene": "generated_track",
+          "samples": 588,
+          "mae": 0.059880055487155914
+        },
+        "generated_track-0017": {
+          "scene": "generated_track",
+          "samples": 579,
+          "mae": 0.06739644706249237
+        },
+        "mini_monaco-0001": {
+          "scene": "mini_monaco",
+          "samples": 219,
+          "mae": 0.0257556214928627
+        },
+        "mini_monaco-0009": {
+          "scene": "mini_monaco",
+          "samples": 244,
+          "mae": 0.027044417336583138
+        },
+        "mini_monaco-0017": {
+          "scene": "mini_monaco",
+          "samples": 285,
+          "mae": 0.02801881730556488
+        },
+        "mountain_track-0001": {
+          "scene": "mountain_track",
+          "samples": 589,
+          "mae": 0.029045086354017258
+        },
+        "mountain_track-0009": {
+          "scene": "mountain_track",
+          "samples": 587,
+          "mae": 0.02951514534652233
+        },
+        "mountain_track-0017": {
+          "scene": "mountain_track",
+          "samples": 580,
+          "mae": 0.0303220022469759
+        },
+        "roboracingleague_1-0001": {
+          "scene": "roboracingleague_1",
+          "samples": 151,
+          "mae": 0.04435943067073822
+        },
+        "roboracingleague_1-0009": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.026734856888651848
+        },
+        "roboracingleague_1-0017": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.027419183403253555
+        },
+        "sparkfun_avc-0001": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.030546294525265694
+        },
+        "sparkfun_avc-0009": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.028937194496393204
+        },
+        "sparkfun_avc-0017": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.028776701539754868
+        },
+        "warehouse-0001": {
+          "scene": "warehouse",
+          "samples": 582,
+          "mae": 0.033002350479364395
+        },
+        "warehouse-0009": {
+          "scene": "warehouse",
+          "samples": 589,
+          "mae": 0.039247624576091766
+        },
+        "warehouse-0017": {
+          "scene": "warehouse",
+          "samples": 588,
+          "mae": 0.03470318019390106
+        }
+      },
+      "session_mae_mean": 0.0376247256839027,
+      "session_mae_std": 0.010950889154212995
+    },
+    "elapsed_seconds": 61.101692362999984,
+    "lr": 5e-05
+  },
+  {
+    "epoch": 9,
+    "loss": 0.019132068380713463,
+    "validation": {
+      "mae": 0.04090568795800209,
+      "rmse": 0.06123558059334755,
+      "p95_error": 0.11596782505512238,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 1764,
+          "mae": 0.04819682240486145,
+          "baseline_mae": 0.3688472509384155
+        },
+        "generated_road": {
+          "samples": 1759,
+          "mae": 0.04414268210530281,
+          "baseline_mae": 0.13658207654953003
+        },
+        "generated_track": {
+          "samples": 1739,
+          "mae": 0.05509895458817482,
+          "baseline_mae": 0.2998013496398926
+        },
+        "mini_monaco": {
+          "samples": 748,
+          "mae": 0.02802310511469841,
+          "baseline_mae": 0.22448387742042542
+        },
+        "mountain_track": {
+          "samples": 1756,
+          "mae": 0.028533421456813812,
+          "baseline_mae": 0.1940164417028427
+        },
+        "roboracingleague_1": {
+          "samples": 457,
+          "mae": 0.03448774293065071,
+          "baseline_mae": 0.47514608502388
+        },
+        "sparkfun_avc": {
+          "samples": 1182,
+          "mae": 0.029016776010394096,
+          "baseline_mae": 0.09387876093387604
+        },
+        "warehouse": {
+          "samples": 1759,
+          "mae": 0.043810777366161346,
+          "baseline_mae": 0.21534892916679382
+        }
+      },
+      "macro_mae": 0.03891378524713218,
+      "preview_mae": 0.053947813808918,
+      "per_session": {
+        "circuit_launch-0001": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.0481293760240078
+        },
+        "circuit_launch-0009": {
+          "scene": "circuit_launch",
+          "samples": 590,
+          "mae": 0.05114138871431351
+        },
+        "circuit_launch-0017": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.04530465602874756
+        },
+        "generated_road-0001": {
+          "scene": "generated_road",
+          "samples": 582,
+          "mae": 0.04619310796260834
+        },
+        "generated_road-0009": {
+          "scene": "generated_road",
+          "samples": 588,
+          "mae": 0.04944388195872307
+        },
+        "generated_road-0017": {
+          "scene": "generated_road",
+          "samples": 589,
+          "mae": 0.03682442754507065
+        },
+        "generated_track-0001": {
+          "scene": "generated_track",
+          "samples": 572,
+          "mae": 0.04136538878083229
+        },
+        "generated_track-0009": {
+          "scene": "generated_track",
+          "samples": 588,
+          "mae": 0.058731403201818466
+        },
+        "generated_track-0017": {
+          "scene": "generated_track",
+          "samples": 579,
+          "mae": 0.06497756391763687
+        },
+        "mini_monaco-0001": {
+          "scene": "mini_monaco",
+          "samples": 219,
+          "mae": 0.02396414987742901
+        },
+        "mini_monaco-0009": {
+          "scene": "mini_monaco",
+          "samples": 244,
+          "mae": 0.027672352269291878
+        },
+        "mini_monaco-0017": {
+          "scene": "mini_monaco",
+          "samples": 285,
+          "mae": 0.03144238889217377
+        },
+        "mountain_track-0001": {
+          "scene": "mountain_track",
+          "samples": 589,
+          "mae": 0.027886729687452316
+        },
+        "mountain_track-0009": {
+          "scene": "mountain_track",
+          "samples": 587,
+          "mae": 0.02846604771912098
+        },
+        "mountain_track-0017": {
+          "scene": "mountain_track",
+          "samples": 580,
+          "mae": 0.029258333146572113
+        },
+        "roboracingleague_1-0001": {
+          "scene": "roboracingleague_1",
+          "samples": 151,
+          "mae": 0.047182004898786545
+        },
+        "roboracingleague_1-0009": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.027440862730145454
+        },
+        "roboracingleague_1-0017": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.029006296768784523
+        },
+        "sparkfun_avc-0001": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.030603699386119843
+        },
+        "sparkfun_avc-0009": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.0281332079321146
+        },
+        "sparkfun_avc-0017": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.028313416987657547
+        },
+        "warehouse-0001": {
+          "scene": "warehouse",
+          "samples": 582,
+          "mae": 0.041379015892744064
+        },
+        "warehouse-0009": {
+          "scene": "warehouse",
+          "samples": 589,
+          "mae": 0.04694996774196625
+        },
+        "warehouse-0017": {
+          "scene": "warehouse",
+          "samples": 588,
+          "mae": 0.04307319596409798
+        }
+      },
+      "session_mae_mean": 0.03887011933450898,
+      "session_mae_std": 0.011058482737047088
+    },
+    "elapsed_seconds": 68.92995569799996,
+    "lr": 5e-05
+  },
+  {
+    "epoch": 10,
+    "loss": 0.01919354312121868,
+    "validation": {
+      "mae": 0.04176649451255798,
+      "rmse": 0.06283952295780182,
+      "p95_error": 0.11819570511579514,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 1764,
+          "mae": 0.0471014529466629,
+          "baseline_mae": 0.3688472509384155
+        },
+        "generated_road": {
+          "samples": 1759,
+          "mae": 0.04487853869795799,
+          "baseline_mae": 0.13658207654953003
+        },
+        "generated_track": {
+          "samples": 1739,
+          "mae": 0.05873220041394234,
+          "baseline_mae": 0.2998013496398926
+        },
+        "mini_monaco": {
+          "samples": 748,
+          "mae": 0.02726673148572445,
+          "baseline_mae": 0.22448387742042542
+        },
+        "mountain_track": {
+          "samples": 1756,
+          "mae": 0.03196926414966583,
+          "baseline_mae": 0.1940164417028427
+        },
+        "roboracingleague_1": {
+          "samples": 457,
+          "mae": 0.03165183588862419,
+          "baseline_mae": 0.47514608502388
+        },
+        "sparkfun_avc": {
+          "samples": 1182,
+          "mae": 0.029527712613344193,
+          "baseline_mae": 0.09387876093387604
+        },
+        "warehouse": {
+          "samples": 1759,
+          "mae": 0.043329913169145584,
+          "baseline_mae": 0.21534892916679382
+        }
+      },
+      "macro_mae": 0.039307206170633435,
+      "preview_mae": 0.05371232330799103,
+      "per_session": {
+        "circuit_launch-0001": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.047323282808065414
+        },
+        "circuit_launch-0009": {
+          "scene": "circuit_launch",
+          "samples": 590,
+          "mae": 0.049096278846263885
+        },
+        "circuit_launch-0017": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.04487459734082222
+        },
+        "generated_road-0001": {
+          "scene": "generated_road",
+          "samples": 582,
+          "mae": 0.046223435550928116
+        },
+        "generated_road-0009": {
+          "scene": "generated_road",
+          "samples": 588,
+          "mae": 0.050763558596372604
+        },
+        "generated_road-0017": {
+          "scene": "generated_road",
+          "samples": 589,
+          "mae": 0.03767460957169533
+        },
+        "generated_track-0001": {
+          "scene": "generated_track",
+          "samples": 572,
+          "mae": 0.04598666727542877
+        },
+        "generated_track-0009": {
+          "scene": "generated_track",
+          "samples": 588,
+          "mae": 0.05950671434402466
+        },
+        "generated_track-0017": {
+          "scene": "generated_track",
+          "samples": 579,
+          "mae": 0.07053711265325546
+        },
+        "mini_monaco-0001": {
+          "scene": "mini_monaco",
+          "samples": 219,
+          "mae": 0.02514045685529709
+        },
+        "mini_monaco-0009": {
+          "scene": "mini_monaco",
+          "samples": 244,
+          "mae": 0.02658865414559841
+        },
+        "mini_monaco-0017": {
+          "scene": "mini_monaco",
+          "samples": 285,
+          "mae": 0.029481135308742523
+        },
+        "mountain_track-0001": {
+          "scene": "mountain_track",
+          "samples": 589,
+          "mae": 0.03189311921596527
+        },
+        "mountain_track-0009": {
+          "scene": "mountain_track",
+          "samples": 587,
+          "mae": 0.03166508674621582
+        },
+        "mountain_track-0017": {
+          "scene": "mountain_track",
+          "samples": 580,
+          "mae": 0.032354433089494705
+        },
+        "roboracingleague_1-0001": {
+          "scene": "roboracingleague_1",
+          "samples": 151,
+          "mae": 0.04198428988456726
+        },
+        "roboracingleague_1-0009": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.026012947782874107
+        },
+        "roboracingleague_1-0017": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.027093326672911644
+        },
+        "sparkfun_avc-0001": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.0307964775711298
+        },
+        "sparkfun_avc-0009": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.028847984969615936
+        },
+        "sparkfun_avc-0017": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.02893868088722229
+        },
+        "warehouse-0001": {
+          "scene": "warehouse",
+          "samples": 582,
+          "mae": 0.04027820751070976
+        },
+        "warehouse-0009": {
+          "scene": "warehouse",
+          "samples": 589,
+          "mae": 0.04673535376787186
+        },
+        "warehouse-0017": {
+          "scene": "warehouse",
+          "samples": 588,
+          "mae": 0.04293925315141678
+        }
+      },
+      "session_mae_mean": 0.03928065268943707,
+      "session_mae_std": 0.011389328243399756
+    },
+    "elapsed_seconds": 76.55373321099978,
+    "lr": 5e-05
+  },
+  {
+    "epoch": 11,
+    "loss": 0.019304923713207245,
+    "validation": {
+      "mae": 0.041722286492586136,
+      "rmse": 0.06349007785320282,
+      "p95_error": 0.11998831480741501,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 1764,
+          "mae": 0.046658460050821304,
+          "baseline_mae": 0.3688472509384155
+        },
+        "generated_road": {
+          "samples": 1759,
+          "mae": 0.03962065279483795,
+          "baseline_mae": 0.13658207654953003
+        },
+        "generated_track": {
+          "samples": 1739,
+          "mae": 0.05974564328789711,
+          "baseline_mae": 0.2998013496398926
+        },
+        "mini_monaco": {
+          "samples": 748,
+          "mae": 0.02657640166580677,
+          "baseline_mae": 0.22448387742042542
+        },
+        "mountain_track": {
+          "samples": 1756,
+          "mae": 0.03257231041789055,
+          "baseline_mae": 0.1940164417028427
+        },
+        "roboracingleague_1": {
+          "samples": 457,
+          "mae": 0.03245656564831734,
+          "baseline_mae": 0.47514608502388
+        },
+        "sparkfun_avc": {
+          "samples": 1182,
+          "mae": 0.030739668756723404,
+          "baseline_mae": 0.09387876093387604
+        },
+        "warehouse": {
+          "samples": 1759,
+          "mae": 0.046417634934186935,
+          "baseline_mae": 0.21534892916679382
+        }
+      },
+      "macro_mae": 0.03934841719456017,
+      "preview_mae": 0.054284289479255676,
+      "per_session": {
+        "circuit_launch-0001": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.04753931984305382
+        },
+        "circuit_launch-0009": {
+          "scene": "circuit_launch",
+          "samples": 590,
+          "mae": 0.04790733754634857
+        },
+        "circuit_launch-0017": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.04452233389019966
+        },
+        "generated_road-0001": {
+          "scene": "generated_road",
+          "samples": 582,
+          "mae": 0.03991137817502022
+        },
+        "generated_road-0009": {
+          "scene": "generated_road",
+          "samples": 588,
+          "mae": 0.045426491647958755
+        },
+        "generated_road-0017": {
+          "scene": "generated_road",
+          "samples": 589,
+          "mae": 0.033537399023771286
+        },
+        "generated_track-0001": {
+          "scene": "generated_track",
+          "samples": 572,
+          "mae": 0.047256115823984146
+        },
+        "generated_track-0009": {
+          "scene": "generated_track",
+          "samples": 588,
+          "mae": 0.06242495775222778
+        },
+        "generated_track-0017": {
+          "scene": "generated_track",
+          "samples": 579,
+          "mae": 0.06936320662498474
+        },
+        "mini_monaco-0001": {
+          "scene": "mini_monaco",
+          "samples": 219,
+          "mae": 0.02512056566774845
+        },
+        "mini_monaco-0009": {
+          "scene": "mini_monaco",
+          "samples": 244,
+          "mae": 0.026677025482058525
+        },
+        "mini_monaco-0017": {
+          "scene": "mini_monaco",
+          "samples": 285,
+          "mae": 0.027608955278992653
+        },
+        "mountain_track-0001": {
+          "scene": "mountain_track",
+          "samples": 589,
+          "mae": 0.03253963589668274
+        },
+        "mountain_track-0009": {
+          "scene": "mountain_track",
+          "samples": 587,
+          "mae": 0.03227519616484642
+        },
+        "mountain_track-0017": {
+          "scene": "mountain_track",
+          "samples": 580,
+          "mae": 0.0329061858355999
+        },
+        "roboracingleague_1-0001": {
+          "scene": "roboracingleague_1",
+          "samples": 151,
+          "mae": 0.043013427406549454
+        },
+        "roboracingleague_1-0009": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.02786436304450035
+        },
+        "roboracingleague_1-0017": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.026629915460944176
+        },
+        "sparkfun_avc-0001": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.032159920781850815
+        },
+        "sparkfun_avc-0009": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.03010817989706993
+        },
+        "sparkfun_avc-0017": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.02995089441537857
+        },
+        "warehouse-0001": {
+          "scene": "warehouse",
+          "samples": 582,
+          "mae": 0.043545302003622055
+        },
+        "warehouse-0009": {
+          "scene": "warehouse",
+          "samples": 589,
+          "mae": 0.050001922994852066
+        },
+        "warehouse-0017": {
+          "scene": "warehouse",
+          "samples": 588,
+          "mae": 0.0456702746450901
+        }
+      },
+      "session_mae_mean": 0.039331679387638964,
+      "session_mae_std": 0.011321639749741876
+    },
+    "elapsed_seconds": 84.3798989259999,
+    "lr": 5e-05
+  },
+  {
+    "epoch": 12,
+    "loss": 0.019336631521582603,
+    "validation": {
+      "mae": 0.0436820387840271,
+      "rmse": 0.06554756313562393,
+      "p95_error": 0.1249915063381195,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 1764,
+          "mae": 0.04676611348986626,
+          "baseline_mae": 0.3688472509384155
+        },
+        "generated_road": {
+          "samples": 1759,
+          "mae": 0.043600570410490036,
+          "baseline_mae": 0.13658207654953003
+        },
+        "generated_track": {
+          "samples": 1739,
+          "mae": 0.062187496572732925,
+          "baseline_mae": 0.2998013496398926
+        },
+        "mini_monaco": {
+          "samples": 748,
+          "mae": 0.028221214190125465,
+          "baseline_mae": 0.22448387742042542
+        },
+        "mountain_track": {
+          "samples": 1756,
+          "mae": 0.034085713326931,
+          "baseline_mae": 0.1940164417028427
+        },
+        "roboracingleague_1": {
+          "samples": 457,
+          "mae": 0.03216841444373131,
+          "baseline_mae": 0.47514608502388
+        },
+        "sparkfun_avc": {
+          "samples": 1182,
+          "mae": 0.031222913414239883,
+          "baseline_mae": 0.09387876093387604
+        },
+        "warehouse": {
+          "samples": 1759,
+          "mae": 0.04989367350935936,
+          "baseline_mae": 0.21534892916679382
+        }
+      },
+      "macro_mae": 0.04101826366968453,
+      "preview_mae": 0.05503198876976967,
+      "per_session": {
+        "circuit_launch-0001": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.04655035585165024
+        },
+        "circuit_launch-0009": {
+          "scene": "circuit_launch",
+          "samples": 590,
+          "mae": 0.047711871564388275
+        },
+        "circuit_launch-0017": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.04603127762675285
+        },
+        "generated_road-0001": {
+          "scene": "generated_road",
+          "samples": 582,
+          "mae": 0.04553999379277229
+        },
+        "generated_road-0009": {
+          "scene": "generated_road",
+          "samples": 588,
+          "mae": 0.049465734511613846
+        },
+        "generated_road-0017": {
+          "scene": "generated_road",
+          "samples": 589,
+          "mae": 0.03582899272441864
+        },
+        "generated_track-0001": {
+          "scene": "generated_track",
+          "samples": 572,
+          "mae": 0.050370603799819946
+        },
+        "generated_track-0009": {
+          "scene": "generated_track",
+          "samples": 588,
+          "mae": 0.06259086728096008
+        },
+        "generated_track-0017": {
+          "scene": "generated_track",
+          "samples": 579,
+          "mae": 0.07345189154148102
+        },
+        "mini_monaco-0001": {
+          "scene": "mini_monaco",
+          "samples": 219,
+          "mae": 0.02717786468565464
+        },
+        "mini_monaco-0009": {
+          "scene": "mini_monaco",
+          "samples": 244,
+          "mae": 0.028179559856653214
+        },
+        "mini_monaco-0017": {
+          "scene": "mini_monaco",
+          "samples": 285,
+          "mae": 0.029058611020445824
+        },
+        "mountain_track-0001": {
+          "scene": "mountain_track",
+          "samples": 589,
+          "mae": 0.034088652580976486
+        },
+        "mountain_track-0009": {
+          "scene": "mountain_track",
+          "samples": 587,
+          "mae": 0.03360910713672638
+        },
+        "mountain_track-0017": {
+          "scene": "mountain_track",
+          "samples": 580,
+          "mae": 0.034565091133117676
+        },
+        "roboracingleague_1-0001": {
+          "scene": "roboracingleague_1",
+          "samples": 151,
+          "mae": 0.04388673976063728
+        },
+        "roboracingleague_1-0009": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.026552719995379448
+        },
+        "roboracingleague_1-0017": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.026218973100185394
+        },
+        "sparkfun_avc-0001": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.03276378661394119
+        },
+        "sparkfun_avc-0009": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.03062773309648037
+        },
+        "sparkfun_avc-0017": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.030277222394943237
+        },
+        "warehouse-0001": {
+          "scene": "warehouse",
+          "samples": 582,
+          "mae": 0.046927791088819504
+        },
+        "warehouse-0009": {
+          "scene": "warehouse",
+          "samples": 589,
+          "mae": 0.05316111072897911
+        },
+        "warehouse-0017": {
+          "scene": "warehouse",
+          "samples": 588,
+          "mae": 0.049556296318769455
+        }
+      },
+      "session_mae_mean": 0.0410080353418986,
+      "session_mae_std": 0.011991790456923853
+    },
+    "elapsed_seconds": 92.0049688449999,
+    "lr": 5e-05
+  },
+  {
+    "epoch": 13,
+    "loss": 0.019190814346075058,
+    "validation": {
+      "mae": 0.042944908142089844,
+      "rmse": 0.06398342549800873,
+      "p95_error": 0.11989535391330719,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 1764,
+          "mae": 0.04974251613020897,
+          "baseline_mae": 0.3688472509384155
+        },
+        "generated_road": {
+          "samples": 1759,
+          "mae": 0.039679497480392456,
+          "baseline_mae": 0.13658207654953003
+        },
+        "generated_track": {
+          "samples": 1739,
+          "mae": 0.05995852127671242,
+          "baseline_mae": 0.2998013496398926
+        },
+        "mini_monaco": {
+          "samples": 748,
+          "mae": 0.026798412203788757,
+          "baseline_mae": 0.22448387742042542
+        },
+        "mountain_track": {
+          "samples": 1756,
+          "mae": 0.03344094008207321,
+          "baseline_mae": 0.1940164417028427
+        },
+        "roboracingleague_1": {
+          "samples": 457,
+          "mae": 0.032478973269462585,
+          "baseline_mae": 0.47514608502388
+        },
+        "sparkfun_avc": {
+          "samples": 1182,
+          "mae": 0.03071644902229309,
+          "baseline_mae": 0.09387876093387604
+        },
+        "warehouse": {
+          "samples": 1759,
+          "mae": 0.04986344650387764,
+          "baseline_mae": 0.21534892916679382
+        }
+      },
+      "macro_mae": 0.04033484449610114,
+      "preview_mae": 0.05418580397963524,
+      "per_session": {
+        "circuit_launch-0001": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.05041065067052841
+        },
+        "circuit_launch-0009": {
+          "scene": "circuit_launch",
+          "samples": 590,
+          "mae": 0.051059797406196594
+        },
+        "circuit_launch-0017": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.047750357538461685
+        },
+        "generated_road-0001": {
+          "scene": "generated_road",
+          "samples": 582,
+          "mae": 0.03985940292477608
+        },
+        "generated_road-0009": {
+          "scene": "generated_road",
+          "samples": 588,
+          "mae": 0.046000100672245026
+        },
+        "generated_road-0017": {
+          "scene": "generated_road",
+          "samples": 589,
+          "mae": 0.03319185599684715
+        },
+        "generated_track-0001": {
+          "scene": "generated_track",
+          "samples": 572,
+          "mae": 0.05008484795689583
+        },
+        "generated_track-0009": {
+          "scene": "generated_track",
+          "samples": 588,
+          "mae": 0.061233844608068466
+        },
+        "generated_track-0017": {
+          "scene": "generated_track",
+          "samples": 579,
+          "mae": 0.06841766834259033
+        },
+        "mini_monaco-0001": {
+          "scene": "mini_monaco",
+          "samples": 219,
+          "mae": 0.025011572986841202
+        },
+        "mini_monaco-0009": {
+          "scene": "mini_monaco",
+          "samples": 244,
+          "mae": 0.026563946157693863
+        },
+        "mini_monaco-0017": {
+          "scene": "mini_monaco",
+          "samples": 285,
+          "mae": 0.02837219648063183
+        },
+        "mountain_track-0001": {
+          "scene": "mountain_track",
+          "samples": 589,
+          "mae": 0.033255670219659805
+        },
+        "mountain_track-0009": {
+          "scene": "mountain_track",
+          "samples": 587,
+          "mae": 0.033144261687994
+        },
+        "mountain_track-0017": {
+          "scene": "mountain_track",
+          "samples": 580,
+          "mae": 0.03392935171723366
+        },
+        "roboracingleague_1-0001": {
+          "scene": "roboracingleague_1",
+          "samples": 151,
+          "mae": 0.04352704808115959
+        },
+        "roboracingleague_1-0009": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.027274206280708313
+        },
+        "roboracingleague_1-0017": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.026780081912875175
+        },
+        "sparkfun_avc-0001": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.03199072182178497
+        },
+        "sparkfun_avc-0009": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.02947099134325981
+        },
+        "sparkfun_avc-0017": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.03068763203918934
+        },
+        "warehouse-0001": {
+          "scene": "warehouse",
+          "samples": 582,
+          "mae": 0.04668397083878517
+        },
+        "warehouse-0009": {
+          "scene": "warehouse",
+          "samples": 589,
+          "mae": 0.05309448018670082
+        },
+        "warehouse-0017": {
+          "scene": "warehouse",
+          "samples": 588,
+          "mae": 0.04977395012974739
+        }
+      },
+      "session_mae_mean": 0.040315358666703105,
+      "session_mae_std": 0.011767143592812189
+    },
+    "elapsed_seconds": 99.57515044999991,
+    "lr": 5e-05
+  },
+  {
+    "epoch": 14,
+    "loss": 0.019306836649775505,
+    "validation": {
+      "mae": 0.04365887865424156,
+      "rmse": 0.06492806226015091,
+      "p95_error": 0.12347307801246643,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 1764,
+          "mae": 0.04885968938469887,
+          "baseline_mae": 0.3688472509384155
+        },
+        "generated_road": {
+          "samples": 1759,
+          "mae": 0.04064257815480232,
+          "baseline_mae": 0.13658207654953003
+        },
+        "generated_track": {
+          "samples": 1739,
+          "mae": 0.059810031205415726,
+          "baseline_mae": 0.2998013496398926
+        },
+        "mini_monaco": {
+          "samples": 748,
+          "mae": 0.026602862402796745,
+          "baseline_mae": 0.22448387742042542
+        },
+        "mountain_track": {
+          "samples": 1756,
+          "mae": 0.03412003442645073,
+          "baseline_mae": 0.1940164417028427
+        },
+        "roboracingleague_1": {
+          "samples": 457,
+          "mae": 0.03144693747162819,
+          "baseline_mae": 0.47514608502388
+        },
+        "sparkfun_avc": {
+          "samples": 1182,
+          "mae": 0.03026214800775051,
+          "baseline_mae": 0.09387876093387604
+        },
+        "warehouse": {
+          "samples": 1759,
+          "mae": 0.054442550987005234,
+          "baseline_mae": 0.21534892916679382
+        }
+      },
+      "macro_mae": 0.04077335400506854,
+      "preview_mae": 0.05691917985677719,
+      "per_session": {
+        "circuit_launch-0001": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.05018037185072899
+        },
+        "circuit_launch-0009": {
+          "scene": "circuit_launch",
+          "samples": 590,
+          "mae": 0.050214093178510666
+        },
+        "circuit_launch-0017": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.04617767781019211
+        },
+        "generated_road-0001": {
+          "scene": "generated_road",
+          "samples": 582,
+          "mae": 0.04166984185576439
+        },
+        "generated_road-0009": {
+          "scene": "generated_road",
+          "samples": 588,
+          "mae": 0.04625748097896576
+        },
+        "generated_road-0017": {
+          "scene": "generated_road",
+          "samples": 589,
+          "mae": 0.03402215242385864
+        },
+        "generated_track-0001": {
+          "scene": "generated_track",
+          "samples": 572,
+          "mae": 0.04889390245079994
+        },
+        "generated_track-0009": {
+          "scene": "generated_track",
+          "samples": 588,
+          "mae": 0.06156639754772186
+        },
+        "generated_track-0017": {
+          "scene": "generated_track",
+          "samples": 579,
+          "mae": 0.06881050765514374
+        },
+        "mini_monaco-0001": {
+          "scene": "mini_monaco",
+          "samples": 219,
+          "mae": 0.025606682524085045
+        },
+        "mini_monaco-0009": {
+          "scene": "mini_monaco",
+          "samples": 244,
+          "mae": 0.026985986158251762
+        },
+        "mini_monaco-0017": {
+          "scene": "mini_monaco",
+          "samples": 285,
+          "mae": 0.02704033814370632
+        },
+        "mountain_track-0001": {
+          "scene": "mountain_track",
+          "samples": 589,
+          "mae": 0.03408423811197281
+        },
+        "mountain_track-0009": {
+          "scene": "mountain_track",
+          "samples": 587,
+          "mae": 0.033697839826345444
+        },
+        "mountain_track-0017": {
+          "scene": "mountain_track",
+          "samples": 580,
+          "mae": 0.0345836766064167
+        },
+        "roboracingleague_1-0001": {
+          "scene": "roboracingleague_1",
+          "samples": 151,
+          "mae": 0.04271590709686279
+        },
+        "roboracingleague_1-0009": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.026029516011476517
+        },
+        "roboracingleague_1-0017": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.025742696598172188
+        },
+        "sparkfun_avc-0001": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.03154773637652397
+        },
+        "sparkfun_avc-0009": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.029315108433365822
+        },
+        "sparkfun_avc-0017": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.029923606663942337
+        },
+        "warehouse-0001": {
+          "scene": "warehouse",
+          "samples": 582,
+          "mae": 0.05142654851078987
+        },
+        "warehouse-0009": {
+          "scene": "warehouse",
+          "samples": 589,
+          "mae": 0.05754930526018143
+        },
+        "warehouse-0017": {
+          "scene": "warehouse",
+          "samples": 588,
+          "mae": 0.05431574210524559
+        }
+      },
+      "session_mae_mean": 0.040764889757459365,
+      "session_mae_std": 0.01236427603034976
+    },
+    "elapsed_seconds": 107.24595624999984,
+    "lr": 5e-05
+  },
+  {
+    "epoch": 15,
+    "loss": 0.018887046724557877,
+    "validation": {
+      "mae": 0.04321606457233429,
+      "rmse": 0.0643492192029953,
+      "p95_error": 0.12126344442367554,
+      "per_scene": {
+        "circuit_launch": {
+          "samples": 1764,
+          "mae": 0.05005490034818649,
+          "baseline_mae": 0.3688472509384155
+        },
+        "generated_road": {
+          "samples": 1759,
+          "mae": 0.042915597558021545,
+          "baseline_mae": 0.13658207654953003
+        },
+        "generated_track": {
+          "samples": 1739,
+          "mae": 0.06046994403004646,
+          "baseline_mae": 0.2998013496398926
+        },
+        "mini_monaco": {
+          "samples": 748,
+          "mae": 0.026886170729994774,
+          "baseline_mae": 0.22448387742042542
+        },
+        "mountain_track": {
+          "samples": 1756,
+          "mae": 0.03482350334525108,
+          "baseline_mae": 0.1940164417028427
+        },
+        "roboracingleague_1": {
+          "samples": 457,
+          "mae": 0.032162681221961975,
+          "baseline_mae": 0.47514608502388
+        },
+        "sparkfun_avc": {
+          "samples": 1182,
+          "mae": 0.031175093725323677,
+          "baseline_mae": 0.09387876093387604
+        },
+        "warehouse": {
+          "samples": 1759,
+          "mae": 0.04588591307401657,
+          "baseline_mae": 0.21534892916679382
+        }
+      },
+      "macro_mae": 0.04054672550410032,
+      "preview_mae": 0.056025806814432144,
+      "per_session": {
+        "circuit_launch-0001": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.05162789300084114
+        },
+        "circuit_launch-0009": {
+          "scene": "circuit_launch",
+          "samples": 590,
+          "mae": 0.05173828452825546
+        },
+        "circuit_launch-0017": {
+          "scene": "circuit_launch",
+          "samples": 587,
+          "mae": 0.046789925545454025
+        },
+        "generated_road-0001": {
+          "scene": "generated_road",
+          "samples": 582,
+          "mae": 0.04423847049474716
+        },
+        "generated_road-0009": {
+          "scene": "generated_road",
+          "samples": 588,
+          "mae": 0.04896317049860954
+        },
+        "generated_road-0017": {
+          "scene": "generated_road",
+          "samples": 589,
+          "mae": 0.03557112440466881
+        },
+        "generated_track-0001": {
+          "scene": "generated_track",
+          "samples": 572,
+          "mae": 0.04981573671102524
+        },
+        "generated_track-0009": {
+          "scene": "generated_track",
+          "samples": 588,
+          "mae": 0.06195623800158501
+        },
+        "generated_track-0017": {
+          "scene": "generated_track",
+          "samples": 579,
+          "mae": 0.06948594748973846
+        },
+        "mini_monaco-0001": {
+          "scene": "mini_monaco",
+          "samples": 219,
+          "mae": 0.02532762661576271
+        },
+        "mini_monaco-0009": {
+          "scene": "mini_monaco",
+          "samples": 244,
+          "mae": 0.027083247900009155
+        },
+        "mini_monaco-0017": {
+          "scene": "mini_monaco",
+          "samples": 285,
+          "mae": 0.02791505865752697
+        },
+        "mountain_track-0001": {
+          "scene": "mountain_track",
+          "samples": 589,
+          "mae": 0.034490302205085754
+        },
+        "mountain_track-0009": {
+          "scene": "mountain_track",
+          "samples": 587,
+          "mae": 0.03446170687675476
+        },
+        "mountain_track-0017": {
+          "scene": "mountain_track",
+          "samples": 580,
+          "mae": 0.0355280376970768
+        },
+        "roboracingleague_1-0001": {
+          "scene": "roboracingleague_1",
+          "samples": 151,
+          "mae": 0.04381565749645233
+        },
+        "roboracingleague_1-0009": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.02602190151810646
+        },
+        "roboracingleague_1-0017": {
+          "scene": "roboracingleague_1",
+          "samples": 153,
+          "mae": 0.02680281735956669
+        },
+        "sparkfun_avc-0001": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.03241061791777611
+        },
+        "sparkfun_avc-0009": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.029982907697558403
+        },
+        "sparkfun_avc-0017": {
+          "scene": "sparkfun_avc",
+          "samples": 394,
+          "mae": 0.03113175369799137
+        },
+        "warehouse-0001": {
+          "scene": "warehouse",
+          "samples": 582,
+          "mae": 0.04277890920639038
+        },
+        "warehouse-0009": {
+          "scene": "warehouse",
+          "samples": 589,
+          "mae": 0.04929172247648239
+        },
+        "warehouse-0017": {
+          "scene": "warehouse",
+          "samples": 588,
+          "mae": 0.045549601316452026
+        }
+      },
+      "session_mae_mean": 0.04053244413807988,
+      "session_mae_std": 0.011606048304900238
+    },
+    "elapsed_seconds": 114.94753256099989,
+    "lr": 5e-05
+  }
+]

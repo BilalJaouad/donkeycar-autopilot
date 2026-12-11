@@ -1,0 +1,16 @@
+{
+  "data": "/kaggle/input/datasets/bilaljaouad/donkey-pid-v2/DonkeyCar-PID-v2-Kaggle/dataset",
+  "out": "/kaggle/working/donkey-pid-v2-runs/student",
+  "architecture": "steering_cnn",
+  "epochs": 80,
+  "batch": 128,
+  "workers": 2,
+  "lr": 0.0003,
+  "patience": 12,
+  "seed": 42,
+  "teacher": "/kaggle/working/donkey-pid-v2-runs/teacher/best.pt",
+  "resume": false,
+  "init_from": null,
+  "cpu": false,
+  "max_batches": 0
+}

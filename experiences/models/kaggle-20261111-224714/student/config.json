@@ -1,0 +1,15 @@
+{
+  "data": "/kaggle/input/datasets/bilaljaouad/donkey-2t4/dataset/dataset",
+  "out": "/kaggle/working/donkey-runs/student",
+  "architecture": "steering_cnn",
+  "epochs": 80,
+  "batch": 128,
+  "workers": 2,
+  "lr": 0.0003,
+  "patience": 12,
+  "seed": 42,
+  "teacher": "/kaggle/working/donkey-runs/teacher/best.pt",
+  "resume": true,
+  "cpu": false,
+  "max_batches": 0
+}

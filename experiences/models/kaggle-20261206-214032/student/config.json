@@ -1,0 +1,20 @@
+{
+  "data": "/kaggle/input/datasets/bilaljaouad/dokey-car-monaco/DonkeyCar-PID-cones/dataset",
+  "out": "/kaggle/working/donkey-v3/pid-cones-session-01/export/student",
+  "architecture": "steering_cnn",
+  "epochs": 15,
+  "batch": 128,
+  "workers": 2,
+  "lr": 5e-05,
+  "patience": 12,
+  "seed": 42,
+  "teacher": "/kaggle/working/donkey-v3/pid-cones-session-01/export/teacher/best.pt",
+  "resume": false,
+  "init_from": "/kaggle/working/donkey-v3/pid-cones-session-01/student-all/best.pt",
+  "no_flip": false,
+  "augmentation": "target_light",
+  "session_fraction": 1.0,
+  "distill_weight": 0.3,
+  "cpu": false,
+  "max_batches": 0
+}

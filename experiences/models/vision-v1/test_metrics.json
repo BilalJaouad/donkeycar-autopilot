@@ -1,0 +1,10 @@
+{
+  "mae": 0.08122079810985629,
+  "rmse": 0.10745979233920841,
+  "p95_abs_error": 0.20837657526135445,
+  "samples": 1090,
+  "turn_mae": 0.08559049905900187,
+  "straight_baseline_mae": 0.41136670112609863,
+  "model_sha256": "e31e3955acfeab44e2516111443dd90aa4d11e9d01e12cfb86f56c4bd0a3a000",
+  "test_manifest_sha256": "c5ad4c5261e9a8d0fc8f4ce745745b5ee84ffbae40d2e452431374d2e2c9d0fe"
+}

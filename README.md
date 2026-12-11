@@ -6,6 +6,8 @@
 
 Projet collectif **Transformers Prime** de Wendmanegda Barthélémy KABORE, Mohamed HAJJI, Bilal JAOUAD, Marouane ZEMRANI et Yassine HANNANE, réalisé dans le cadre du cours de Réda DEHAK. Ce fork de Bilal Jaouad conserve le code, les poids et l’historique du groupe. Il ajoute les expériences locales de calibration et d’apprentissage ainsi qu’une reproduction du test final. [Dépôt de l’équipe](https://github.com/meddhajji/donkeycar-autopilot) · [Documentation originale](README-equipe.md)
 
+[Modèles personnels, résultats par version et notebooks d’entraînement sur deux T4](experiences/README.md)
+
 ## Résultats clés
 
 | Expérience | Résultat observé |

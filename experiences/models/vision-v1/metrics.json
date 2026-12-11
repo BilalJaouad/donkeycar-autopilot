@@ -1,0 +1,101 @@
+{
+  "best_epoch": 30,
+  "validation": {
+    "mae": 0.10179799808491564,
+    "rmse": 0.13407480545769973,
+    "p95_abs_error": 0.26844628900289536,
+    "samples": 1094,
+    "turn_mae": 0.10658375583949257,
+    "straight_baseline_mae": 0.41226959228515625
+  },
+  "device": "cpu",
+  "elapsed_seconds": 137.78099999998813,
+  "parameters": 130089,
+  "train_manifest_sha256": "d52e34867321d7daf31e457ea087f4ae59ccf54685318f34e7ee2dfa8d4a2a16",
+  "train_samples": 6555,
+  "dataset_audit": {
+    "preprocess": {
+      "input_shape": [
+        120,
+        160,
+        3
+      ],
+      "crop_top": 24,
+      "width": 96,
+      "height": 64,
+      "color": "RGB",
+      "normalization": "float32 / 255 - 0.5"
+    },
+    "scene": "generated_track",
+    "throttle": 0.16,
+    "seed": 42,
+    "counts": {
+      "train": 6555,
+      "validation": 1094,
+      "test": 1090
+    },
+    "rejected": {
+      "stationary_or_startup": 124
+    },
+    "sessions": {
+      "raw/20261109-152024-834670/episode-03": "test",
+      "raw/20261109-152024-834670/episode-04": "validation",
+      "raw/20261109-152024-834670/episode-02": "train",
+      "raw/20261109-152024-834670/episode-07": "train",
+      "raw/20261109-152024-834670/episode-06": "train",
+      "raw/20261109-152024-834670/episode-01": "train",
+      "raw/20261109-152024-834670/episode-05": "train",
+      "raw/20261109-152024-834670/episode-00": "train"
+    },
+    "histogram": {
+      "train": [
+        504,
+        1089,
+        609,
+        656,
+        619,
+        1298,
+        1780
+      ],
+      "validation": [
+        93,
+        165,
+        102,
+        113,
+        113,
+        201,
+        307
+      ],
+      "test": [
+        89,
+        181,
+        90,
+        108,
+        114,
+        204,
+        304
+      ]
+    },
+    "histogram_edges": [
+      -1,
+      -0.5,
+      -0.2,
+      -0.05,
+      0.05,
+      0.2,
+      0.5,
+      1
+    ],
+    "limitation": "Separate sessions on the SAME circuit. Not a test of generalization to unseen tracks."
+  },
+  "torch_version": "2.15.0+cpu",
+  "hyperparameters": {
+    "epochs": 30,
+    "batch_size": 64,
+    "seed": 42,
+    "optimizer": "AdamW",
+    "loss": "SmoothL1 beta=0.1",
+    "augmentation": "horizontal flip with negated steering, brightness"
+  },
+  "scope": "Steering from one RGB image; constant throttle; simulator only; same-track sessions."
+}

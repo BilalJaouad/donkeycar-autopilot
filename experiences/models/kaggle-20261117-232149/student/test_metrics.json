@@ -1,0 +1,52 @@
+{
+  "test": {
+    "mae": 0.10378094017505646,
+    "rmse": 0.14489664137363434,
+    "p95_error": 0.3017464280128479,
+    "per_scene": {
+      "circuit_launch": {
+        "samples": 590,
+        "mae": 0.10413289815187454,
+        "baseline_mae": 0.3616875410079956
+      },
+      "generated_track": {
+        "samples": 592,
+        "mae": 0.13401588797569275,
+        "baseline_mae": 0.37937116622924805
+      },
+      "warehouse": {
+        "samples": 589,
+        "mae": 0.07303941249847412,
+        "baseline_mae": 0.31586238741874695
+      }
+    },
+    "macro_mae": 0.10372939954201381,
+    "preview_mae": 0.1329091638326645
+  },
+  "validation": {
+    "mae": 0.10695672035217285,
+    "rmse": 0.15918618440628052,
+    "p95_error": 0.32889440655708313,
+    "per_scene": {
+      "circuit_launch": {
+        "samples": 589,
+        "mae": 0.10515426099300385,
+        "baseline_mae": 0.35966619849205017
+      },
+      "generated_track": {
+        "samples": 593,
+        "mae": 0.14813467860221863,
+        "baseline_mae": 0.39821380376815796
+      },
+      "warehouse": {
+        "samples": 592,
+        "mae": 0.06750253587961197,
+        "baseline_mae": 0.3289457857608795
+      }
+    },
+    "macro_mae": 0.10693049182494481,
+    "preview_mae": 0.14597247540950775
+  },
+  "epoch": 79,
+  "sha256": "131c0fb0fc34d3cd137916fecf0c412be52af6cddbe2ca2686fc6448e52ac4cb"
+}

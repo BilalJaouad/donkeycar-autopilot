@@ -1,0 +1,24 @@
+{
+  "base_sha256": "4d72f9f2fbe58db86ef49970bc79980d51ec3a4a5f4bce9b90ce32aeed4e9319",
+  "base_mae": 0.01540728472173214,
+  "selected_mae": 0.01329611986875534,
+  "sessions": {
+    "train": [
+      "datasets\\pid-cones-v4\\sessions\\mini_monaco-0003.npz",
+      "datasets\\pid-cones-v4\\sessions\\mini_monaco-0004.npz",
+      "datasets\\competition-v1\\mini_monaco-0.npz",
+      "datasets\\competition-v1\\mini_monaco-1.npz",
+      "datasets\\competition-v1\\mini_monaco-2.npz",
+      "datasets\\pid-cones-v4\\sessions\\roboracingleague_1-0003.npz",
+      "datasets\\pid-cones-v4\\sessions\\roboracingleague_1-0004.npz",
+      "datasets\\competition-v1\\roboracingleague_1-0.npz",
+      "datasets\\competition-v1\\roboracingleague_1-1.npz",
+      "datasets\\competition-v1\\roboracingleague_1-2.npz"
+    ],
+    "validation": [
+      "datasets\\competition-v1\\mini_monaco-3.npz",
+      "datasets\\competition-v1\\roboracingleague_1-3.npz"
+    ]
+  },
+  "training_samples": 1797
+}

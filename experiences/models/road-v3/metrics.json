@@ -1,0 +1,16 @@
+{
+  "validation": {
+    "mae": 0.213584828901714,
+    "rmse": 0.29274227198392644,
+    "straight_baseline_mae": 0.4037335515022278
+  },
+  "elapsed_seconds": 34.905999999988126,
+  "features": 37,
+  "train_samples": 10040,
+  "augmented_samples": 20080,
+  "dataset": "datasets\\vision-v2",
+  "train_manifest_sha256": "4ed63253182ae8f12a310be77cd7aa3afb38c1c6e1e1a55396e3c3aa04b3364b",
+  "algorithm": "ExtraTreesRegressor",
+  "scope": "Yellow centerline geometry from RGB; no telemetry input",
+  "cruise_throttle": 0.16
+}

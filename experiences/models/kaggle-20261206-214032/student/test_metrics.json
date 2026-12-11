@@ -1,0 +1,628 @@
+{
+  "test": {
+    "mae": 0.04716094583272934,
+    "rmse": 0.08043591678142548,
+    "p95_error": 0.1341542899608612,
+    "per_scene": {
+      "circuit_launch": {
+        "samples": 1764,
+        "mae": 0.04826972261071205,
+        "baseline_mae": 0.3528520464897156
+      },
+      "generated_road": {
+        "samples": 1764,
+        "mae": 0.04073566943407059,
+        "baseline_mae": 0.15895310044288635
+      },
+      "generated_track": {
+        "samples": 1730,
+        "mae": 0.08181729167699814,
+        "baseline_mae": 0.3215925395488739
+      },
+      "mini_monaco": {
+        "samples": 692,
+        "mae": 0.02907109074294567,
+        "baseline_mae": 0.22325411438941956
+      },
+      "mountain_track": {
+        "samples": 1755,
+        "mae": 0.03562790900468826,
+        "baseline_mae": 0.1915251761674881
+      },
+      "roboracingleague_1": {
+        "samples": 458,
+        "mae": 0.026346411556005478,
+        "baseline_mae": 0.46594884991645813
+      },
+      "sparkfun_avc": {
+        "samples": 1319,
+        "mae": 0.03062700666487217,
+        "baseline_mae": 0.08788329362869263
+      },
+      "warehouse": {
+        "samples": 1764,
+        "mae": 0.054826922714710236,
+        "baseline_mae": 0.21561101078987122
+      }
+    },
+    "macro_mae": 0.043415253050625324,
+    "preview_mae": 0.05900516360998154,
+    "per_session": {
+      "circuit_launch-0002": {
+        "scene": "circuit_launch",
+        "samples": 588,
+        "mae": 0.053687628358602524
+      },
+      "circuit_launch-0010": {
+        "scene": "circuit_launch",
+        "samples": 588,
+        "mae": 0.04841811582446098
+      },
+      "circuit_launch-0018": {
+        "scene": "circuit_launch",
+        "samples": 588,
+        "mae": 0.04270341992378235
+      },
+      "generated_road-0002": {
+        "scene": "generated_road",
+        "samples": 589,
+        "mae": 0.0412425696849823
+      },
+      "generated_road-0010": {
+        "scene": "generated_road",
+        "samples": 587,
+        "mae": 0.039791423827409744
+      },
+      "generated_road-0018": {
+        "scene": "generated_road",
+        "samples": 588,
+        "mae": 0.04117053747177124
+      },
+      "generated_track-0002": {
+        "scene": "generated_track",
+        "samples": 586,
+        "mae": 0.11286865174770355
+      },
+      "generated_track-0010": {
+        "scene": "generated_track",
+        "samples": 585,
+        "mae": 0.054936934262514114
+      },
+      "generated_track-0018": {
+        "scene": "generated_track",
+        "samples": 559,
+        "mae": 0.07739675790071487
+      },
+      "mini_monaco-0002": {
+        "scene": "mini_monaco",
+        "samples": 218,
+        "mae": 0.03315498307347298
+      },
+      "mini_monaco-0010": {
+        "scene": "mini_monaco",
+        "samples": 252,
+        "mae": 0.023494768887758255
+      },
+      "mini_monaco-0018": {
+        "scene": "mini_monaco",
+        "samples": 222,
+        "mae": 0.03139067068696022
+      },
+      "mountain_track-0002": {
+        "scene": "mountain_track",
+        "samples": 587,
+        "mae": 0.03533662483096123
+      },
+      "mountain_track-0010": {
+        "scene": "mountain_track",
+        "samples": 589,
+        "mae": 0.035956449806690216
+      },
+      "mountain_track-0018": {
+        "scene": "mountain_track",
+        "samples": 579,
+        "mae": 0.035589005798101425
+      },
+      "roboracingleague_1-0002": {
+        "scene": "roboracingleague_1",
+        "samples": 153,
+        "mae": 0.02583971433341503
+      },
+      "roboracingleague_1-0010": {
+        "scene": "roboracingleague_1",
+        "samples": 152,
+        "mae": 0.02617732249200344
+      },
+      "roboracingleague_1-0018": {
+        "scene": "roboracingleague_1",
+        "samples": 153,
+        "mae": 0.02702108398079872
+      },
+      "sparkfun_avc-0002": {
+        "scene": "sparkfun_avc",
+        "samples": 444,
+        "mae": 0.030734935775399208
+      },
+      "sparkfun_avc-0010": {
+        "scene": "sparkfun_avc",
+        "samples": 443,
+        "mae": 0.030863840132951736
+      },
+      "sparkfun_avc-0018": {
+        "scene": "sparkfun_avc",
+        "samples": 432,
+        "mae": 0.030273212119936943
+      },
+      "warehouse-0002": {
+        "scene": "warehouse",
+        "samples": 588,
+        "mae": 0.06050946190953255
+      },
+      "warehouse-0010": {
+        "scene": "warehouse",
+        "samples": 588,
+        "mae": 0.05111290141940117
+      },
+      "warehouse-0018": {
+        "scene": "warehouse",
+        "samples": 588,
+        "mae": 0.05285841226577759
+      }
+    },
+    "session_mae_mean": 0.04343872610479593,
+    "session_mae_std": 0.01925761154143264
+  },
+  "validation": {
+    "mae": 0.04365887865424156,
+    "rmse": 0.06492806226015091,
+    "p95_error": 0.12347307801246643,
+    "per_scene": {
+      "circuit_launch": {
+        "samples": 1764,
+        "mae": 0.04885968938469887,
+        "baseline_mae": 0.3688472509384155
+      },
+      "generated_road": {
+        "samples": 1759,
+        "mae": 0.04064257815480232,
+        "baseline_mae": 0.13658207654953003
+      },
+      "generated_track": {
+        "samples": 1739,
+        "mae": 0.059810031205415726,
+        "baseline_mae": 0.2998013496398926
+      },
+      "mini_monaco": {
+        "samples": 748,
+        "mae": 0.026602862402796745,
+        "baseline_mae": 0.22448387742042542
+      },
+      "mountain_track": {
+        "samples": 1756,
+        "mae": 0.03412003442645073,
+        "baseline_mae": 0.1940164417028427
+      },
+      "roboracingleague_1": {
+        "samples": 457,
+        "mae": 0.03144693747162819,
+        "baseline_mae": 0.47514608502388
+      },
+      "sparkfun_avc": {
+        "samples": 1182,
+        "mae": 0.03026214800775051,
+        "baseline_mae": 0.09387876093387604
+      },
+      "warehouse": {
+        "samples": 1759,
+        "mae": 0.054442550987005234,
+        "baseline_mae": 0.21534892916679382
+      }
+    },
+    "macro_mae": 0.04077335400506854,
+    "preview_mae": 0.05691917985677719,
+    "per_session": {
+      "circuit_launch-0001": {
+        "scene": "circuit_launch",
+        "samples": 587,
+        "mae": 0.05018037185072899
+      },
+      "circuit_launch-0009": {
+        "scene": "circuit_launch",
+        "samples": 590,
+        "mae": 0.050214093178510666
+      },
+      "circuit_launch-0017": {
+        "scene": "circuit_launch",
+        "samples": 587,
+        "mae": 0.04617767781019211
+      },
+      "generated_road-0001": {
+        "scene": "generated_road",
+        "samples": 582,
+        "mae": 0.04166984185576439
+      },
+      "generated_road-0009": {
+        "scene": "generated_road",
+        "samples": 588,
+        "mae": 0.04625748097896576
+      },
+      "generated_road-0017": {
+        "scene": "generated_road",
+        "samples": 589,
+        "mae": 0.03402215242385864
+      },
+      "generated_track-0001": {
+        "scene": "generated_track",
+        "samples": 572,
+        "mae": 0.04889390245079994
+      },
+      "generated_track-0009": {
+        "scene": "generated_track",
+        "samples": 588,
+        "mae": 0.06156639754772186
+      },
+      "generated_track-0017": {
+        "scene": "generated_track",
+        "samples": 579,
+        "mae": 0.06881050765514374
+      },
+      "mini_monaco-0001": {
+        "scene": "mini_monaco",
+        "samples": 219,
+        "mae": 0.025606682524085045
+      },
+      "mini_monaco-0009": {
+        "scene": "mini_monaco",
+        "samples": 244,
+        "mae": 0.026985986158251762
+      },
+      "mini_monaco-0017": {
+        "scene": "mini_monaco",
+        "samples": 285,
+        "mae": 0.02704033814370632
+      },
+      "mountain_track-0001": {
+        "scene": "mountain_track",
+        "samples": 589,
+        "mae": 0.03408423811197281
+      },
+      "mountain_track-0009": {
+        "scene": "mountain_track",
+        "samples": 587,
+        "mae": 0.033697839826345444
+      },
+      "mountain_track-0017": {
+        "scene": "mountain_track",
+        "samples": 580,
+        "mae": 0.0345836766064167
+      },
+      "roboracingleague_1-0001": {
+        "scene": "roboracingleague_1",
+        "samples": 151,
+        "mae": 0.04271590709686279
+      },
+      "roboracingleague_1-0009": {
+        "scene": "roboracingleague_1",
+        "samples": 153,
+        "mae": 0.026029516011476517
+      },
+      "roboracingleague_1-0017": {
+        "scene": "roboracingleague_1",
+        "samples": 153,
+        "mae": 0.025742696598172188
+      },
+      "sparkfun_avc-0001": {
+        "scene": "sparkfun_avc",
+        "samples": 394,
+        "mae": 0.03154773637652397
+      },
+      "sparkfun_avc-0009": {
+        "scene": "sparkfun_avc",
+        "samples": 394,
+        "mae": 0.029315108433365822
+      },
+      "sparkfun_avc-0017": {
+        "scene": "sparkfun_avc",
+        "samples": 394,
+        "mae": 0.029923606663942337
+      },
+      "warehouse-0001": {
+        "scene": "warehouse",
+        "samples": 582,
+        "mae": 0.05142654851078987
+      },
+      "warehouse-0009": {
+        "scene": "warehouse",
+        "samples": 589,
+        "mae": 0.05754930526018143
+      },
+      "warehouse-0017": {
+        "scene": "warehouse",
+        "samples": 588,
+        "mae": 0.05431574210524559
+      }
+    },
+    "session_mae_mean": 0.040764889757459365,
+    "session_mae_std": 0.01236427603034976
+  },
+  "epoch": 14,
+  "sha256": "b3672f9907d390b8e77a03020900352537a74e482b7c0c160fc690f513c7a993",
+  "excluded_tracks": {
+    "warren": {
+      "mae": 0.2927722930908203,
+      "rmse": 0.36874496936798096,
+      "p95_error": 0.7167733907699585,
+      "per_scene": {
+        "warren": {
+          "samples": 13831,
+          "mae": 0.2927722930908203,
+          "baseline_mae": 0.13762129843235016
+        }
+      },
+      "macro_mae": 0.2927722930908203,
+      "preview_mae": 0.23866890370845795,
+      "per_session": {
+        "warren-0000": {
+          "scene": "warren",
+          "samples": 310,
+          "mae": 0.2699369788169861
+        },
+        "warren-0001": {
+          "scene": "warren",
+          "samples": 587,
+          "mae": 0.312725692987442
+        },
+        "warren-0002": {
+          "scene": "warren",
+          "samples": 589,
+          "mae": 0.29126283526420593
+        },
+        "warren-0003": {
+          "scene": "warren",
+          "samples": 588,
+          "mae": 0.28521183133125305
+        },
+        "warren-0004": {
+          "scene": "warren",
+          "samples": 587,
+          "mae": 0.29175347089767456
+        },
+        "warren-0005": {
+          "scene": "warren",
+          "samples": 587,
+          "mae": 0.3041885793209076
+        },
+        "warren-0006": {
+          "scene": "warren",
+          "samples": 588,
+          "mae": 0.2858435809612274
+        },
+        "warren-0007": {
+          "scene": "warren",
+          "samples": 588,
+          "mae": 0.30220815539360046
+        },
+        "warren-0008": {
+          "scene": "warren",
+          "samples": 589,
+          "mae": 0.2867962121963501
+        },
+        "warren-0009": {
+          "scene": "warren",
+          "samples": 590,
+          "mae": 0.30290865898132324
+        },
+        "warren-0010": {
+          "scene": "warren",
+          "samples": 588,
+          "mae": 0.3063022792339325
+        },
+        "warren-0011": {
+          "scene": "warren",
+          "samples": 588,
+          "mae": 0.29205554723739624
+        },
+        "warren-0012": {
+          "scene": "warren",
+          "samples": 588,
+          "mae": 0.296398401260376
+        },
+        "warren-0013": {
+          "scene": "warren",
+          "samples": 586,
+          "mae": 0.2941153347492218
+        },
+        "warren-0014": {
+          "scene": "warren",
+          "samples": 589,
+          "mae": 0.2951451241970062
+        },
+        "warren-0015": {
+          "scene": "warren",
+          "samples": 588,
+          "mae": 0.2920594811439514
+        },
+        "warren-0016": {
+          "scene": "warren",
+          "samples": 589,
+          "mae": 0.28899383544921875
+        },
+        "warren-0017": {
+          "scene": "warren",
+          "samples": 588,
+          "mae": 0.288058340549469
+        },
+        "warren-0018": {
+          "scene": "warren",
+          "samples": 589,
+          "mae": 0.30519646406173706
+        },
+        "warren-0019": {
+          "scene": "warren",
+          "samples": 583,
+          "mae": 0.28041282296180725
+        },
+        "warren-0020": {
+          "scene": "warren",
+          "samples": 588,
+          "mae": 0.2840128242969513
+        },
+        "warren-0021": {
+          "scene": "warren",
+          "samples": 588,
+          "mae": 0.2918860912322998
+        },
+        "warren-0022": {
+          "scene": "warren",
+          "samples": 589,
+          "mae": 0.2798396944999695
+        },
+        "warren-0023": {
+          "scene": "warren",
+          "samples": 587,
+          "mae": 0.28835171461105347
+        }
+      },
+      "session_mae_mean": 0.29231933131814003,
+      "session_mae_std": 0.009560254496513335
+    },
+    "waveshare": {
+      "mae": 0.15901590883731842,
+      "rmse": 0.1972799152135849,
+      "p95_error": 0.37514233589172363,
+      "per_scene": {
+        "waveshare": {
+          "samples": 13834,
+          "mae": 0.15901590883731842,
+          "baseline_mae": 0.6099290251731873
+        }
+      },
+      "macro_mae": 0.15901590883731842,
+      "preview_mae": 0.3223959505558014,
+      "per_session": {
+        "waveshare-0000": {
+          "scene": "waveshare",
+          "samples": 310,
+          "mae": 0.16592198610305786
+        },
+        "waveshare-0001": {
+          "scene": "waveshare",
+          "samples": 586,
+          "mae": 0.1433965563774109
+        },
+        "waveshare-0002": {
+          "scene": "waveshare",
+          "samples": 589,
+          "mae": 0.1616969257593155
+        },
+        "waveshare-0003": {
+          "scene": "waveshare",
+          "samples": 588,
+          "mae": 0.1585669368505478
+        },
+        "waveshare-0004": {
+          "scene": "waveshare",
+          "samples": 588,
+          "mae": 0.16268391907215118
+        },
+        "waveshare-0005": {
+          "scene": "waveshare",
+          "samples": 588,
+          "mae": 0.14921963214874268
+        },
+        "waveshare-0006": {
+          "scene": "waveshare",
+          "samples": 588,
+          "mae": 0.15339377522468567
+        },
+        "waveshare-0007": {
+          "scene": "waveshare",
+          "samples": 588,
+          "mae": 0.1487480252981186
+        },
+        "waveshare-0008": {
+          "scene": "waveshare",
+          "samples": 589,
+          "mae": 0.15444143116474152
+        },
+        "waveshare-0009": {
+          "scene": "waveshare",
+          "samples": 589,
+          "mae": 0.16036356985569
+        },
+        "waveshare-0010": {
+          "scene": "waveshare",
+          "samples": 589,
+          "mae": 0.16533200442790985
+        },
+        "waveshare-0011": {
+          "scene": "waveshare",
+          "samples": 588,
+          "mae": 0.1606537401676178
+        },
+        "waveshare-0012": {
+          "scene": "waveshare",
+          "samples": 588,
+          "mae": 0.16120633482933044
+        },
+        "waveshare-0013": {
+          "scene": "waveshare",
+          "samples": 589,
+          "mae": 0.16141177713871002
+        },
+        "waveshare-0014": {
+          "scene": "waveshare",
+          "samples": 585,
+          "mae": 0.16096384823322296
+        },
+        "waveshare-0015": {
+          "scene": "waveshare",
+          "samples": 589,
+          "mae": 0.1658388078212738
+        },
+        "waveshare-0016": {
+          "scene": "waveshare",
+          "samples": 586,
+          "mae": 0.16142039000988007
+        },
+        "waveshare-0017": {
+          "scene": "waveshare",
+          "samples": 588,
+          "mae": 0.16054020822048187
+        },
+        "waveshare-0018": {
+          "scene": "waveshare",
+          "samples": 589,
+          "mae": 0.1610725075006485
+        },
+        "waveshare-0019": {
+          "scene": "waveshare",
+          "samples": 587,
+          "mae": 0.15777407586574554
+        },
+        "waveshare-0020": {
+          "scene": "waveshare",
+          "samples": 588,
+          "mae": 0.1623208373785019
+        },
+        "waveshare-0021": {
+          "scene": "waveshare",
+          "samples": 588,
+          "mae": 0.15872052311897278
+        },
+        "waveshare-0022": {
+          "scene": "waveshare",
+          "samples": 589,
+          "mae": 0.1603962928056717
+        },
+        "waveshare-0023": {
+          "scene": "waveshare",
+          "samples": 588,
+          "mae": 0.16349473595619202
+        }
+      },
+      "session_mae_mean": 0.15914911838869253,
+      "session_mae_std": 0.005470126696055985
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "data": "/kaggle/input/datasets/bilaljaouad/donkey-pid-v2/DonkeyCar-PID-v2-Kaggle/dataset",
+  "out": "/kaggle/working/donkey-pid-v2-runs/teacher",
+  "architecture": "temporal_residual_v1",
+  "epochs": 60,
+  "batch": 128,
+  "workers": 2,
+  "lr": 5e-05,
+  "patience": 12,
+  "seed": 42,
+  "teacher": null,
+  "resume": false,
+  "init_from": "/kaggle/input/datasets/bilaljaouad/donkey-pid-v2/DonkeyCar-PID-v2-Kaggle/initial/teacher.pt",
+  "cpu": false,
+  "max_batches": 0
+}
